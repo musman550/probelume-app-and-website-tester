@@ -1,2 +1,2 @@
 { "name": "app-tester-browser", "private": true, "type": "module",
-  "dependencies": { "axe-core": "4.10.3", "express": "4.22.1", "playwright": "1.65.2", "pngjs": "7.0.0", "pixelmatch": "7.1.0" } }
+  "dependencies": { "axe-core": "4.10.3", "express": "4.22.1", "playwright": "1.65.2", "pngjs": "7.0.0", "pixelmatch": "8.0.0" } }
