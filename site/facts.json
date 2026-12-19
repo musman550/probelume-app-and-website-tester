@@ -1,0 +1,63 @@
+{
+ "name": "Probelume",
+ "category": "software testing",
+ "summary": "Test APKs and websites, preview on 100+ devices and find bugs, UI/UX, SEO, GEO and AEO issues. Free and self-hosted.",
+ "price": "free",
+ "license": "MIT",
+ "hosting": "self-hosted (Docker Compose)",
+ "platforms": [
+  "Linux",
+  "macOS",
+  "Windows"
+ ],
+ "inputs": [
+  "APK",
+  "XAPK",
+  "APKS",
+  "APKM",
+  "Play Store link",
+  "website URL",
+  "local HTML file"
+ ],
+ "audits": [
+  "bugs",
+  "ui-ux",
+  "mistakes",
+  "accessibility",
+  "seo",
+  "geo",
+  "aeo",
+  "performance",
+  "security"
+ ],
+ "device_profiles_in_preview": 104,
+ "cannot": [
+  "run iOS apps",
+  "replace real-device labs",
+  "audit more than one page per run",
+  "be exposed publicly without extra hardening"
+ ],
+ "pages": {
+  "index": "https://musman550.github.io/probelume-app-and-website-tester/index.html",
+  "features": "https://musman550.github.io/probelume-app-and-website-tester/features.html",
+  "devices": "https://musman550.github.io/probelume-app-and-website-tester/devices.html",
+  "bug-finder": "https://musman550.github.io/probelume-app-and-website-tester/bug-finder.html",
+  "seo-geo-aeo": "https://musman550.github.io/probelume-app-and-website-tester/seo-geo-aeo.html",
+  "compare": "https://musman550.github.io/probelume-app-and-website-tester/compare.html",
+  "docs": "https://musman550.github.io/probelume-app-and-website-tester/docs.html",
+  "faq": "https://musman550.github.io/probelume-app-and-website-tester/faq.html",
+  "about": "https://musman550.github.io/probelume-app-and-website-tester/about.html",
+  "contact": "https://musman550.github.io/probelume-app-and-website-tester/contact.html",
+  "privacy": "https://musman550.github.io/probelume-app-and-website-tester/privacy.html",
+  "terms": "https://musman550.github.io/probelume-app-and-website-tester/terms.html",
+  "security": "https://musman550.github.io/probelume-app-and-website-tester/security.html",
+  "changelog": "https://musman550.github.io/probelume-app-and-website-tester/changelog.html",
+  "free-apk-analyzer": "https://musman550.github.io/probelume-app-and-website-tester/free-apk-analyzer.html",
+  "website-accessibility-checker": "https://musman550.github.io/probelume-app-and-website-tester/website-accessibility-checker.html",
+  "responsive-design-tester": "https://musman550.github.io/probelume-app-and-website-tester/responsive-design-tester.html",
+  "visual-regression-testing": "https://musman550.github.io/probelume-app-and-website-tester/visual-regression-testing.html"
+ },
+ "llms": "https://musman550.github.io/probelume-app-and-website-tester/llms.txt",
+ "llms_full": "https://musman550.github.io/probelume-app-and-website-tester/llms-full.txt",
+ "updated": "2026-12-19"
+}

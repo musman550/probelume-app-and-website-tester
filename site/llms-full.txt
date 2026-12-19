@@ -1,0 +1,654 @@
+# Probelume full documentation
+> Test APKs and websites, preview on 100+ devices and find bugs, UI/UX, SEO, GEO and AEO issues. Free and self-hosted.
+
+Source: https://musman550.github.io/probelume-app-and-website-tester/ . Updated 2026-12-19. Free, self-hosted, MIT licensed.
+
+
+---
+
+# Features
+URL: https://musman550.github.io/probelume-app-and-website-tester/features.html
+
+## What can Probelume test on Android?
+
+### Upload and fetch
+ APK, APKS, XAPK and APKM files, or a Play Store link, F-Droid link, package name or direct link. Offline files work without internet.
+
+### Manifest report
+ Package, version, SDK levels, activities, permissions with the dangerous ones marked, and a SHA-256 of the file.
+
+### Security scan
+ Debuggable builds, cleartext traffic, exported components without permission, and leaked keys in every split of a bundle.
+
+### Device control
+ Install, launch, tap, swipe, type, logcat, crash log and a Monkey stress test on an emulator or a phone connected over USB or WiFi.
+
+## What can Probelume test on a website?
+
+### Three engines
+ Chromium, Firefox and WebKit runs with screenshots, load time, HTTP status, console errors and failed requests.
+
+### Many screens
+ 210 Playwright device profiles are available to tests, and 104 appear in the side-by-side preview.
+
+### Dark mode and locale
+ Run the same page in light or dark mode and in English, Urdu, Hindi, Arabic or German.
+
+### Nine-category audit
+ Bugs, UI and UX, mistakes, accessibility, SEO, GEO, AEO, performance and security in one scored report.
+
+## How do I keep a site healthy over time?
+
+### Visual regression
+ Compare two URLs and see what changed, pixel by pixel.
+
+### No-code flows
+ Click, type and check text or the URL step by step, on a test account.
+
+### Scheduled monitors
+ Repeat a flow or an audit on a timer with Slack or Discord alerts when it fails and recovers.
+
+### CI build gate
+ A dependency-free script that exits with an error below your score or on an HTTP error.
+
+## How do I share results?
+ Every finished test has a JSON export and a printable client report with your own brand name. Reports escape page content, so a hostile page cannot inject script into them. An optional AI button explains the findings in Roman Urdu or English with the model you choose.
+
+---
+
+# Supported devices
+URL: https://musman550.github.io/probelume-app-and-website-tester/devices.html
+
+## Are these real phones?
+ No. A profile sets the screen size, pixel ratio, user agent and touch support in a real browser engine. That catches layout, responsive and touch problems. It does not reproduce a particular phone's hardware, fonts or performance. For that, test on a physical phone.
+
+## Which devices are included?
+ Every profile below can be selected in the app. The side-by-side preview shows 104 of them.
+ Device Width Height 
+ Blackberry PlayBook 600 1024 
+ BlackBerry Z30 360 640 
+ Galaxy Note 3 360 640 
+ Galaxy Note II 360 640 
+ Galaxy S III 360 640 
+ Galaxy S5 360 640 
+ Galaxy S8 360 740 
+ Galaxy S9+ 320 658 
+ Galaxy S24 360 780 
+ Galaxy A55 480 1040 
+ Galaxy Tab S4 712 1138 
+ Galaxy Tab S9 640 1024 
+ Galaxy Z Fold 6 928 1004 
+ Galaxy Z Fold 6 Cover 484 1112 
+ Galaxy Z Fold 7 984 1016 
+ Galaxy Z Fold 7 Cover 360 764 
+ Galaxy Z Flip 6 360 804 
+ Galaxy Z Flip 6 Cover 360 298 
+ Galaxy Z Flip 7 360 764 
+ Galaxy Z Flip 7 Cover 474 448 
+ iPad (gen 5) 768 1024 
+ iPad (gen 6) 768 1024 
+ iPad (gen 7) 810 1080 
+ iPad (gen 11) 656 944 
+ iPad Mini 768 1024 
+ iPad Pro 11 834 1194 
+ iPhone 6 375 667 
+ iPhone 6 Plus 414 736 
+ iPhone 7 375 667 
+ iPhone 7 Plus 414 736 
+ iPhone 8 375 667 
+ iPhone 8 Plus 414 736 
+ iPhone SE 320 568 
+ iPhone SE (3rd gen) 375 667 
+ iPhone X 375 812 
+ iPhone XR 414 896 
+ iPhone 11 414 715 
+ iPhone 11 Pro 375 635 
+ iPhone 11 Pro Max 414 715 
+ iPhone 12 390 664 
+ iPhone 12 Pro 390 664 
+ iPhone 12 Pro Max 428 746 
+ iPhone 12 Mini 375 629 
+ iPhone 13 390 664 
+ iPhone 13 Pro 390 664 
+ iPhone 13 Pro Max 428 746 
+ iPhone 13 Mini 375 629 
+ iPhone 14 390 664 
+ iPhone 14 Plus 428 746 
+ iPhone 14 Pro 393 660 
+ iPhone 14 Pro Max 430 740 
+ iPhone 15 393 659 
+ iPhone 15 Plus 430 739 
+ iPhone 15 Pro 393 659 
+ iPhone 15 Pro Max 430 739 
+ iPhone 16 393 659 
+ iPhone 16 Plus 430 739 
+ iPhone 16 Pro 402 681 
+ iPhone 16 Pro Max 440 763 
+ iPhone 16e 390 651 
+ iPhone 17 402 681 
+ iPhone Air 420 719 
+ iPhone 17 Pro 402 681 
+ iPhone 17 Pro Max 440 763 
+ iPhone 17e 390 651 
+ Kindle Fire HDX 800 1280 
+ LG Optimus L70 384 640 
+ Microsoft Lumia 550 360 640 
+ Microsoft Lumia 950 360 640 
+ Nexus 10 800 1280 
+ Nexus 4 384 640 
+ Nexus 5 360 640 
+ Nexus 5X 412 732 
+ Nexus 6 412 732 
+ Nexus 6P 412 732 
+ Nexus 7 600 960 
+ Nokia Lumia 520 320 533 
+ Nokia N9 480 854 
+ Pixel 2 411 731 
+ Pixel 2 XL 411 823 
+ Pixel 3 393 786 
+ Pixel 4 353 745 
+ Pixel 4a (5G) 412 765 
+ Pixel 5 393 727 
+ Pixel 6 412 839 
+ Pixel 6 Pro 412 816 
+ Pixel 6a 412 839 
+ Pixel 7 412 839 
+ Pixel 7 Pro 412 816 
+ Pixel 7a 412 839 
+ Pixel 8 412 839 
+ Pixel 8 Pro 448 921 
+ Pixel 8a 412 839 
+ Pixel 9 360 732 
+ Pixel 9 Pro 427 876 
+ Pixel 9 Pro XL 448 921 
+ Pixel 10 360 732 
+ Pixel 10 Pro 427 876 
+ Pixel 10 Pro XL 448 921 
+ Moto G4 360 640 
+ Desktop Safari 1280 720 
+ Desktop Chrome 1280 720 
+ Desktop Edge 1280 720 
+ Desktop Firefox 1280 720
+
+---
+
+# Bug finder and UI/UX checker
+URL: https://musman550.github.io/probelume-app-and-website-tester/bug-finder.html
+
+## What does the bug finder check?
+ Category What is checked 
+ Bugs Console errors, failed requests, 4xx and 5xx responses, broken images, broken internal links 
+ UI/UX Horizontal scroll, tap targets under 24px, text under 12px, missing viewport 
+ Mistakes Leftover placeholder copy, developer notes, raw template values on screen, dead links, duplicate IDs 
+ Accessibility axe-core rules 
+ SEO Title, description, H1, canonical, Open Graph, robots.txt, sitemap, noindex 
+ GEO AI crawler rules, JavaScript-only content, structured data 
+ AEO Question headings, lists and tables, thin content 
+ Performance LCP, CLS, TTFB, page weight 
+ Security HTTPS, mixed content, key security headers 
+
+## Does the bug finder change anything on my site?
+ It loads the page and requests its same-site links with GET. It skips links that look like logout, delete, remove, unsubscribe or cancel.
+
+## What can it not find?
+ Automated checks do not know your business rules. A wrong price or a confusing checkout step still needs a person to notice. One run checks one page on one device profile. The text checks read what is visible, so a page that discusses placeholder text can be flagged by mistake.
+
+## How do I read the results?
+ Each category gets a score from 0 to 100 and an overall score. Every finding has a severity, a plain explanation and a suggested fix, and the evidence behind it, such as the failing request or the element. Start with critical and high findings, then work down.
+
+## Which devices can it run on?
+ Any of the 104 built-in device profiles or a custom width and height. A profile sets screen size, pixel ratio, user agent and touch, so layout problems that only appear on a small phone show up here.
+
+## Can I run it in my build pipeline?
+ Yes. The CI script runs the same audit and exits with an error when the score is too low or the page returns an HTTP error. See the install guide for the command.
+
+---
+
+# SEO, GEO and AEO, explained simply
+URL: https://musman550.github.io/probelume-app-and-website-tester/seo-geo-aeo.html
+
+## What is SEO?
+ Search engine optimisation: making pages easy for Google and Bing to crawl, understand and rank.
+
+## What is GEO?
+ Generative engine optimisation: making content available and clear enough for AI assistants to use and cite.
+
+## What is AEO?
+ Answer engine optimisation: structuring content so a direct question gets a direct, extractable answer.
+
+## Do I need special tricks for AI search?
+ Google's guidance is that normal SEO fundamentals apply to its AI features, and that it does not require llms.txt or special markup. Crawlable pages with original, useful content come first.
+
+## What does Probelume check for each?
+ SEO: title, description, H1, canonical, Open Graph, sitemap and noindex. GEO: whether AI crawlers are blocked in robots.txt, whether content exists without JavaScript, and structured data. AEO: question headings, lists and tables, and thin content.
+
+## Can a tool guarantee a number one ranking?
+ No. Rankings also depend on content, links, competition and time. Probelume finds technical problems that hold a page back; it cannot promise a position.
+
+## Where should I start?
+ Fix SEO first, because every other channel builds on a page that can be crawled and has a clear title, description and heading. Then check that AI crawlers are not blocked by mistake, and add question headings with short direct answers where people really ask those questions.
+
+## Does Probelume write the content for me?
+ No. It reports what is missing or unclear and suggests a fix. If you connect an AI model, it can explain a finding in plain words, but you decide what to publish.
+
+---
+
+# How Probelume compares
+URL: https://musman550.github.io/probelume-app-and-website-tester/compare.html
+
+## How does Probelume compare feature by feature?
+ Feature Probelume Device clouds Responsive browsers Lighthouse MobSF 
+ Self-hosted, no minute cap Yes No Local app Yes Yes 
+ APK upload + manifest report Yes Upload yes No No Yes 
+ APK security checks Basic Varies No No Deep 
+ Run on your own phone / emulator Yes Their devices No No Dynamic mode 
+ Real-device lab with 1000s of phones No Yes No No No 
+ iOS app testing No Yes No No Static + limited 
+ Chromium + Firefox + WebKit runs Yes Yes Partial No No 
+ Multi-device side-by-side preview Yes (100+ sizes) Some Yes No No 
+ Accessibility scan axe-core Add-on / varies Yes Yes No 
+ SEO + GEO + AEO checks in one report Yes No No SEO basics No 
+ AI explanation with your own model Yes, incl. local Their AI, varies No No No 
+ Visual regression Two-URL diff Often an add-on No No No 
+ No-code test flows Yes (step builder) Some No No No 
+ Scheduled checks + alerts Yes (webhook) Some No No No 
+ Printable client report Yes Varies No Report export Yes 
+
+## Which 50 tools are in this space?
+ Tool Type Access Best at 
+ BrowserStack Device + browser cloud Paid, trial Very large real-device lab 
+ TestMu AI (LambdaTest) Device + browser cloud Freemium Cross-browser cloud, AI agents 
+ Sauce Labs Device + browser cloud Paid, trial Enterprise automation 
+ TestingBot Device + browser cloud Paid, trial Selenium/Appium cloud 
+ pCloudy Device cloud Paid, trial Real devices, AI features 
+ Kobiton Device cloud Paid, trial Real-device mobile testing 
+ HeadSpin Device cloud Paid Performance on real networks 
+ Perfecto Device cloud Paid, trial Enterprise web + mobile 
+ BitBar Device cloud Paid, trial Automated mobile runs 
+ AWS Device Farm Device cloud Pay per use Runs inside AWS 
+ Firebase Test Lab Device cloud Free quota + paid Android/iOS tests, Robo crawler 
+ Genymotion Emulator Freemium / paid Fast Android virtual devices 
+ Appetize Emulator streaming Freemium Apps embedded in a web page 
+ DeviceFarmer STF Self-hosted farm Open source Remote control of your own phones 
+ Android Studio Emulator Emulator Free Official Android emulator 
+ Appium Automation framework Open source Scripted mobile tests 
+ Maestro Automation framework Open source + paid cloud Simple mobile UI flows 
+ Playwright Automation framework Open source Scripted tests, 3 engines 
+ Cypress Automation framework Open source + paid cloud Front-end E2E tests 
+ Selenium Automation framework Open source Standard browser automation 
+ Katalon QA platform Freemium Low-code web/API/mobile 
+ mabl AI QA Paid, trial Self-healing E2E tests 
+ Testim AI QA Paid AI-assisted test authoring 
+ QA Wolf AI QA service Paid Tests written and maintained for you 
+ Applitools Visual testing Freemium / paid AI visual regression 
+ Percy Visual testing Freemium Screenshot diffs in CI 
+ Polypane Responsive browser Paid, trial Multi-viewport dev browser 
+ Responsively App Responsive browser Open source Multi-device desktop app 
+ Lighthouse / PageSpeed Audit Free Performance and basic SEO 
+ MobSF APK security Open source Deep mobile security analysis 
+ Checkly Synthetic monitoring Freemium Monitoring as code with Playwright 
+ Ghost Inspector No-code testing Paid, trial Recorded browser tests 
+ Better Stack Monitoring Freemium Uptime, incidents, status pages 
+ UptimeRobot Monitoring Freemium Simple uptime checks 
+ Datadog Synthetics Monitoring Paid, trial Checks tied to full observability 
+ Pingdom Monitoring Paid, trial Uptime and page speed 
+ GTmetrix Performance Freemium Speed reports 
+ WebPageTest Performance Freemium Deep waterfall analysis 
+ DebugBear Performance Paid, trial Core Web Vitals tracking 
+ WAVE Accessibility Free + paid Visual accessibility review 
+ Screaming Frog SEO crawler Freemium Full-site technical SEO crawls 
+ Sitebulb SEO crawler Paid, trial Visual SEO audits 
+ Semrush Site Audit SEO suite Freemium / paid SEO audit plus keyword data 
+ Ahrefs Site Audit SEO suite Freemium / paid SEO audit plus backlink data 
+ BugHerd Website feedback Paid, trial Client feedback pinned on pages 
+ Marker.io Website feedback Paid, trial Bug reports into Jira and similar 
+ Chromatic Visual testing Freemium Storybook component review 
+ BackstopJS Visual testing Open source Scripted screenshot diffs 
+ Browserling Live browsers Freemium Quick live browser sessions 
+ testRigor AI QA Freemium / paid Tests written in plain English 
+
+ Summary as of December 2026, from public information. Plans change, so check each vendor before buying. Product names belong to their owners, and Probelume is not affiliated with any of them.
+
+## When should you pick another tool?
+ You need real iPhones: use a device cloud.
+ You need hundreds of parallel runs in CI: use a device cloud or your own grid.
+ You need a full mobile penetration test: use MobSF and a security professional.
+
+---
+
+# Documentation
+URL: https://musman550.github.io/probelume-app-and-website-tester/docs.html
+
+## How do I install it?
+ Install Docker with Compose v2.
+ Unzip the project and open the folder.
+ Run bash run.sh start 
+ Open http://localhost:8000 
+
+## Which commands are there?
+ Command What it does 
+ bash run.sh start Start the dashboard, browsers, database and queue 
+ bash run.sh android Start with an Android emulator (Linux with KVM) 
+ bash run.sh status Show what is running 
+ bash run.sh logs Follow the logs, optionally for one service 
+ bash run.sh update Pull the latest code and rebuild 
+ bash run.sh site URL Build this website with a sitemap and canonical links 
+ bash run.sh reset Delete all history and files, after confirmation 
+
+## How do I test on an emulator?
+ On Linux with KVM enabled run bash run.sh android . Booting takes a few minutes.
+
+## How do I connect my phone?
+ Enable Wireless debugging in Developer options, pair the phone with adb if Android asks for it, then enter its IP:port in the Devices tab.
+
+## How do I enable AI?
+ Copy .env.example to .env , set AI_BASE_URL and AI_MODEL , then run bash run.sh start again. Any OpenAI-compatible endpoint works, including Ollama.
+
+## How do I set a password?
+ Put APP_PASSWORD=your-password in .env and run bash run.sh start . Any username works. To reach it from another computer also set ALLOWED_HOSTS to the host name you use.
+
+## How do I get alerts?
+ Create a Slack or Discord incoming webhook, set ALERT_WEBHOOK_URL in .env , restart, then add a monitor in the Monitors tab.
+
+## How do I fail a build on a bad score?
+ Run python3 ci/check.py https://staging.example.com --min 80 . Set APPTESTER_URL if the server is not on localhost. The exit code is 1 when the score is too low or the page returns an HTTP error.
+
+## How do I publish this website?
+ Run python3 site/build.py https://your-domain.com and upload the site folder to any static host.
+
+---
+
+# Frequently asked questions
+URL: https://musman550.github.io/probelume-app-and-website-tester/faq.html
+
+## Is Probelume free?
+ Yes. You run it on your own computer or server, so there are no plans, credits or minute limits. You pay only for your own hardware, and for an AI API if you choose a paid one.
+
+## Do I need to create an account?
+ No. There is no signup.
+
+## Are my APK files uploaded to you?
+ No. Files stay on the machine where you run Probelume. If you turn on AI explanations with a hosted provider, the test report is sent to that provider.
+
+## Can it test iPhone apps?
+ No. iOS apps need macOS. Websites can be tested in WebKit, the engine behind Safari, with iPhone and iPad profiles.
+
+## Are the devices real?
+ Browser tests use Playwright device profiles (screen size, pixel ratio, user agent, touch). Android apps run on the emulator or on a real phone you connect yourself.
+
+## Do I need AI for the bug finder?
+ No. All checks are rule-based and work without AI. AI is optional and only explains the findings.
+
+## Can it test a site on localhost?
+ Yes. When running with Docker, use host.docker.internal in place of localhost.
+
+## Which app files are supported?
+ .apk, .apks, .xapk and .apkm uploads, plus Play Store links or package names (fetched from the APKPure mirror), F-Droid and direct APK links.
+
+---
+
+# About Probelume
+URL: https://musman550.github.io/probelume-app-and-website-tester/about.html
+
+## Why was Probelume built?
+ Most app and browser testing clouds charge per minute or per seat. Students, freelancers and solo developers in Pakistan, India and elsewhere often just need to check their work properly before they hand it over. Probelume puts the everyday checks into one tool they can run themselves.
+
+## Who is behind it?
+ A solo developer and content creator who publishes automation work on YouTube . There is no team and no investor, so there is also no sales call.
+
+## What principles does it follow?
+ Your files stay on your machine.
+ Every finding shows its evidence, so you can check it yourself.
+ Limits are written down in plain words, on the FAQ and in the comparison .
+ Numbers, quotes and reviews on this site are never invented. If something is not measured, it is not claimed.
+
+## How can I help?
+ Report bugs from the contact page , and tell the author which checks you want next. The changelog shows what has shipped.
+
+## Is it really free?
+ Yes. You run it on your own computer or server, so there are no credits, minutes or seats to pay for. The only costs are your own hardware and, if you choose to connect one, any AI service you pay for yourself.
+
+## What is it not?
+ It is not a lab of real phones and it cannot run iPhone apps. These limits are listed openly on the FAQ so you can choose the right tool for each job.
+
+---
+
+# Contact
+URL: https://musman550.github.io/probelume-app-and-website-tester/contact.html
+
+## How do I reach the author?
+ Through Automate With Musfira AI on YouTube . Comments and community posts are read.
+
+## What should a bug report include?
+ What you did, step by step
+ What you expected and what happened
+ Your operating system and Docker version
+ Output of bash run.sh logs 
+ Remove passwords and API keys from logs before you share them.
+
+## How do I report a security problem?
+ Contact the author privately first, and give a reasonable time to fix it before publishing details. See the security page for what is in scope.
+
+## Can I request a feature?
+ Yes. The most useful request names the problem you are trying to solve, not only the feature you imagine. The gaps already known are listed in the comparison .
+
+---
+
+# Privacy policy
+URL: https://musman550.github.io/probelume-app-and-website-tester/privacy.html
+
+## What does Probelume store?
+ APK files, screenshots and reports are stored on the machine running Probelume. You can delete each test from History or everything with bash run.sh reset . Flow steps are saved with the test, so use test accounts and never real passwords.
+
+## What leaves your machine?
+ Requests to the websites you test.
+ Requests to APKPure, F-Droid or a link you enter, when you fetch an app.
+ The test report, to your configured AI provider, only when you press the AI button.
+ Alert messages, to your webhook, when you configure one.
+
+## Does this website track me?
+ No. The pages load no analytics, no advertising and no third-party fonts or scripts. The light or dark choice is saved in your own browser and never sent anywhere. If you host this website, your host may keep access logs.
+
+## Who is responsible for the data?
+ You are. Probelume runs on your hardware and the author never receives your files, reports or settings.
+
+---
+
+# Terms of use
+URL: https://musman550.github.io/probelume-app-and-website-tester/terms.html
+
+## What may I test?
+ Only apps and websites that you own or have permission to test. You are responsible for following the law and the terms of any service you connect to or download from.
+
+## Is there a warranty?
+ No. Probelume is provided as is. Reports can miss problems and can contain false positives. Verify important findings yourself before you rely on them.
+
+## What about third-party tools and names?
+ Probelume builds on open-source software such as Playwright, axe-core, Flask and androguard, under their own licences. Product names in the comparison belong to their owners and are used only to describe them.
+
+## Can the terms change?
+ Yes. The date at the top shows the last update, and the changelog records changes to the software.
+
+---
+
+# Security
+URL: https://musman550.github.io/probelume-app-and-website-tester/security.html
+
+## Where is my data?
+ On the machine that runs Probelume: uploads and screenshots in its data volume, reports in its MongoDB.
+
+## Who can open the dashboard?
+ By default it listens on 127.0.0.1 only. You can also set APP_PASSWORD to require a password.
+
+## What does the bug finder do to my site?
+ It loads the page and requests its same-site links with GET. It skips links that look like logout, delete, remove, unsubscribe or cancel. Flows do exactly the steps you write, so point them at a test account.
+
+## Is it safe to offer as a public service?
+ Not as is. Probelume opens any URL it is given, including addresses on its own network. A public service needs per-user accounts, private-network blocking and rate limits first.
+
+## How do I report a vulnerability?
+ Contact the author privately from the contact page before publishing details.
+
+## What does Probelume store?
+ Uploaded app files, screenshots, test results and the monitors you create. Flow steps are saved in history, so use test accounts and never real passwords.
+
+## How do I delete my data?
+ Delete a single test from the History tab, or run bash run.sh reset to remove all history and files after a confirmation.
+
+## Does this website track me?
+ No. It sets no cookies, loads no third-party scripts and sends no analytics. The only thing it stores is your light or dark theme choice in your own browser.
+
+---
+
+# Changelog
+URL: https://musman550.github.io/probelume-app-and-website-tester/changelog.html
+
+## What changed in each release?
+
+### v3.1, 18 December 2026
+ New premium design for this website and for the app, with a light and a dark theme
+ Website: every page now passes the built-in accessibility checks, tables scroll with the keyboard, headings no longer skip levels
+ Website: fonts are bundled, so pages make no third-party requests
+ New name, Probelume. Four new guides: APK analyzer, accessibility checker, responsive tester and visual regression
+ Search and AI readiness: structured data, llms.txt, llms-full.txt, facts.json, crawler rules, sitemap dates
+
+### v3.0, 17 December 2026
+ Visual regression testing
+ No-code test flows
+ Scheduled monitors with Slack or Discord alerts
+ Printable client reports
+ Password protection and a CI check script
+ Fixes: audits no longer hang on frozen pages or follow logout links; split APKs are fully scanned; a 404 page can no longer pass a CI or monitor check
+
+### v2.0, 17 December 2026
+ Bug finder with 9 audit categories
+ All-devices preview
+ APK security scan
+ Optional AI explanations
+ This website
+
+### v1.0, 17 December 2026
+ APK analysis, device control, cross-browser tests, history
+
+---
+
+# Free APK analyzer and security scanner
+URL: https://musman550.github.io/probelume-app-and-website-tester/free-apk-analyzer.html
+
+## What does the APK analyzer show?
+
+### App facts
+ Package name, version, minimum and target SDK, activities, services and a SHA-256 hash of the file.
+
+### Permissions
+ Every permission, with the dangerous ones marked so you can see what the app asks users for.
+
+### Build mistakes
+ A debuggable release build, cleartext HTTP allowed, backups left on, and a target SDK that is too old for Google Play.
+
+### Exposed components
+ Activities, services, receivers and providers that are exported without a permission.
+
+### Leaked secrets
+ Google API keys, AWS access keys, private key blocks, GitHub tokens and live Stripe keys found inside the app, including every split of a bundle.
+
+## Which file types are supported?
+ APK, XAPK, APKS and APKM. Bundles are unpacked and every split is scanned, not only the base file. Files work offline and never leave your machine.
+
+## Can it download an app from Google Play?
+ It can fetch from a Play Store link, a package name, F-Droid or a direct link through a public mirror. Paid, region-locked and some split apps may not be available, so keep the APK file as a fallback.
+
+## Is this a full penetration test?
+ No. It is a static check of the manifest and bundled files. It does not run the app, inspect server APIs or replace a security professional. Use it to catch common mistakes before a release.
+
+## How do I run it?
+ Start Probelume with bash run.sh start .
+ Open the APK test tab.
+ Drop the file or paste the link.
+ Open the History tab to read, export or print the report.
+
+---
+
+# Free website accessibility checker
+URL: https://musman550.github.io/probelume-app-and-website-tester/website-accessibility-checker.html
+
+## What does the accessibility check cover?
+ Probelume runs the open-source axe-core rules in a real browser and reports each failing rule with the element, the severity and a suggested fix. Typical findings are low colour contrast, form fields without labels, images without alt text, buttons without names and headings that skip levels.
+
+## Does passing mean my site is fully accessible?
+ No. Automated tools find only part of the problems. You still need keyboard testing, a screen reader pass and real users. Treat a clean report as a good floor, not a certificate.
+
+## How is it different from a browser extension?
+ It scores the page together with SEO, bugs and performance in one report.
+ It runs on many device profiles, so mobile-only problems show up.
+ It can run on a schedule and in your build pipeline, and fail a build below your score.
+
+## How do I check a page?
+ Open the Bug finder tab.
+ Paste the page address and choose a device.
+ Read the Accessibility category and open each finding for the fix.
+
+## Which standards does it relate to?
+ The axe-core rules map to the Web Content Accessibility Guidelines (WCAG) 2.1 and 2.2 at levels A and AA. A report is evidence for your own review. It does not prove legal compliance with any law or standard.
+
+## Can it check pages behind a login?
+ Use a no-code flow with a test account to sign in first. Never put a real password in a flow, because steps are saved in history.
+
+## How often should I run it?
+ Run it on every release, and add a scheduled monitor for your most important pages so a regression sends you an alert.
+
+---
+
+# Responsive design tester
+URL: https://musman550.github.io/probelume-app-and-website-tester/responsive-design-tester.html
+
+## How does the responsive preview work?
+ Enter a page address or open a local HTML file. Probelume draws it inside frames at the exact width and height of each chosen device, to scale, side by side. Rotate a device, or enter any custom size.
+
+## What layout problems does it find?
+
+### Horizontal scrolling
+ Content wider than the screen, one of the most common mobile bugs.
+
+### Small tap targets
+ Buttons and links under 24 pixels that are hard to hit with a thumb.
+
+### Tiny text
+ Text under 12 pixels that is hard to read on a phone.
+
+### Missing viewport tag
+ Pages that do not scale on mobile at all.
+
+## What are the limits?
+ Some sites block being shown inside a frame, so their preview stays blank. Use the Bug finder or Web test for those, which load the page in a real browser engine instead. Device profiles are not real phones, so confirm important screens on hardware.
+
+## Which screen sizes should I check first?
+ Start with a small phone such as the iPhone SE (320 by 568), a large phone, a tablet in portrait and a laptop. Most layout breaks appear at the smallest width and at the point where the design switches between layouts.
+
+## Does it test touch and orientation?
+ Device profiles include touch support, and you can rotate any device to landscape. Gestures such as pinch and long-press are better confirmed on a real phone.
+
+---
+
+# Visual regression testing
+URL: https://musman550.github.io/probelume-app-and-website-tester/visual-regression-testing.html
+
+## What is visual regression testing?
+ It means taking a screenshot of a page before and after a change and highlighting the difference. It catches layout shifts, missing images and style changes that unit tests do not see.
+
+## How does Probelume do it?
+ Enter a before address and an after address, for example live and staging.
+ Choose a device and the share of changed pixels you accept.
+ Probelume loads both in the same browser, shows both screenshots and a diff with changes in red, and gives a pass or fail verdict.
+
+## Can I use it in a pipeline?
+ Yes. Pair it with the CI script and monitors, so a change that breaks the layout is caught before release. Dynamic content such as ads, clocks and carousels can cause differences, so test stable pages.
+
+## When does the comparison stop?
+ Both pages must render at the same height. If the two screenshots differ in size, the test stops with an error that gives both sizes, because a pixel comparison is not meaningful then. Fix the length difference or compare the same page state.
+
+## What threshold should I choose?
+ Start with a small allowance such as 0.5 percent of pixels, so font smoothing does not cause false alarms, and raise it only for pages with changing content. A real layout break normally changes far more than that.
+
+## What does the report include?
+ The before and after screenshots, the diff image with changes in red, the percentage changed and a pass or fail verdict. It can be exported as JSON or printed as a client report.

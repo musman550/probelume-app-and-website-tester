@@ -1,0 +1,6 @@
+flask>=3.0,<4
+gunicorn>=22
+redis>=5,<7
+pymongo>=4.6,<5
+requests>=2.31
+androguard>=4.1,<5

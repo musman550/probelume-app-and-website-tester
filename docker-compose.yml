@@ -1,0 +1,63 @@
+name: app-tester
+x-api: &api
+  build: { context: ., dockerfile: api/Dockerfile }
+  image: app-tester-api
+  environment:
+    DATA_DIR: /data
+    REDIS_URL: redis://redis:6379/0
+    MONGO_URL: mongodb://mongo:27017
+    BROWSER_URL: http://browser:3000
+    ANDROID_ADB: ${ANDROID_ADB:-}
+    ADB_SERVER_SOCKET: tcp:adb:5037
+    AI_BASE_URL: ${AI_BASE_URL:-}
+    AI_API_KEY: ${AI_API_KEY:-}
+    AI_MODEL: ${AI_MODEL:-}
+    APP_PASSWORD: ${APP_PASSWORD:-}
+    ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+    ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+  volumes: [data:/data]
+  depends_on: [redis, mongo, adb]
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *api
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+  worker:
+    <<: *api
+    command: python worker.py
+  adb:
+    image: app-tester-api
+    build: { context: ., dockerfile: api/Dockerfile }
+    command: adb -a -P 5037 server nodaemon
+    volumes: [adbkeys:/root/.android, data:/data]
+    restart: unless-stopped
+  browser:
+    build: ./browser
+    init: true
+    ipc: host
+    environment: { DATA_DIR: /data }
+    volumes: [data:/data]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes: [redis:/data]
+    restart: unless-stopped
+  mongo:
+    image: mongo:7
+    volumes: [mongo:/data/db]
+    restart: unless-stopped
+  android:
+    profiles: [android]
+    image: budtmo/docker-android:emulator_14.0
+    devices: ["/dev/kvm"]
+    environment:
+      EMULATOR_DEVICE: Samsung Galaxy S10
+      WEB_VNC: "true"
+    ports: ["127.0.0.1:6080:6080"]
+    restart: unless-stopped
+
+volumes: { data: {}, redis: {}, mongo: {}, adbkeys: {} }

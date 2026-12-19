@@ -1,0 +1,7 @@
+# Keep GitHub's language bar honest: generated bundles are not source code.
+preview.html linguist-generated=true
+site/demo.html linguist-generated=true
+site/*.html linguist-generated=true
+legacy/** linguist-vendored=true
+docs/** linguist-documentation=true
+*.sh text eol=lf
