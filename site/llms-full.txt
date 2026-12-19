@@ -510,6 +510,8 @@ URL: https://musman550.github.io/probelume-app-and-website-tester/changelog.html
  Website: every page now passes the built-in accessibility checks, tables scroll with the keyboard, headings no longer skip levels
  Website: fonts are bundled, so pages make no third-party requests
  New name, Probelume. Four new guides: APK analyzer, accessibility checker, responsive tester and visual regression
+ App: device previews now fit the screen (Fit, 100%, 75%, 50%, 33%) and All devices has Small, Medium and Large sizes
+ App: APK picker no longer hides files on phones, wrong file types get a clear message, and a file dropped outside the drop zone no longer leaves the app
  Search and AI readiness: structured data, llms.txt, llms-full.txt, facts.json, crawler rules, sitemap dates
 
 ### v3.0, 17 December 2026

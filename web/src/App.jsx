@@ -18,6 +18,16 @@ const api = async (path, opts = {}) => {
   return data;
 };
 
+export function useBox() {
+  const ref = useRef(null); const [box, setBox] = useState({ w: 900, h: 700 });
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const upd = () => setBox({ w: el.clientWidth, h: Math.max(360, window.innerHeight - 300) });
+    upd(); const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(upd) : null; ro && ro.observe(el);
+    window.addEventListener('resize', upd); return () => { ro && ro.disconnect(); window.removeEventListener('resize', upd); };
+  }, []);
+  return [ref, box];
+}
 const PRESETS = [['iPhone SE',375,667],['iPhone 15',393,852],['iPhone 15 Pro Max',430,932],['Pixel 7',412,915],
   ['Galaxy S24',360,780],['Galaxy Z Fold (open)',717,512],['iPad Mini',768,1024],['iPad Pro 11',834,1194],
   ['iPad Pro 13',1024,1366],['Laptop',1366,768],['Desktop FHD',1920,1080],['Desktop 2K',2560,1440]];
@@ -28,14 +38,16 @@ function Preview() {
   const [url, setUrl] = useState(''), [src, setSrc] = useState('');
   const [i, setI] = useState(1), [rot, setRot] = useState(false);
   const [w, h] = rot ? [PRESETS[i][2], PRESETS[i][1]] : [PRESETS[i][1], PRESETS[i][2]];
-  const s = Math.min(1, (window.innerWidth - 90) / w, 720 / h);
+  const [zoom, setZoom] = useState('fit'), [boxRef, box] = useBox();
+  const fit = Math.min(1, (box.w - 40) / (w + 24), (box.h - 24) / (h + 24));
+  const s = Math.max(0.1, zoom === 'fit' ? fit : +zoom);
   const file = e => {
     const f = e.target.files[0]; if (!f) return;
     if (src.startsWith('blob:')) URL.revokeObjectURL(src);
     setSrc(URL.createObjectURL(new Blob([f], { type: 'text/html' })));
   };
   const go = e => { e.preventDefault(); if (url) setSrc(/^https?:\/\//.test(url) ? url : 'https://' + url); };
-  return <div className="card"><h2>Instant device preview</h2>
+  return <div className="card" ref={boxRef}><h2>Instant device preview</h2>
     <form className="row" onSubmit={go}>
       <input type="text" placeholder="https://your-site.com ya http://localhost:5173" value={url} onChange={e => setUrl(e.target.value)} />
       <button className="primary">Open</button>
@@ -44,6 +56,7 @@ function Preview() {
     <div className="row">
       <select aria-label="Device preset" value={i} onChange={e => setI(+e.target.value)}>{PRESETS.map((p, n) => <option key={p[0]} value={n}>{p[0]} ({p[1]}×{p[2]})</option>)}</select>
       <button onClick={() => setRot(!rot)}>Rotate</button>
+      <select aria-label="Zoom" value={zoom} onChange={e => setZoom(e.target.value)}><option value="fit">Fit screen</option><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option><option value="0.33">33%</option></select>
       <span className="dim">{w}×{h} @ {Math.round(s * 100)}%</span>
     </div>
     {src ? <div className="stage"><div className="device" style={{ width: w * s + 24, height: h * s + 24 }}>
@@ -58,17 +71,20 @@ function Apk({ done }) {
   const input = useRef();
   const run = async fn => { setBusy(true); setErr(''); try { await fn(); done(); } catch (e) { setErr(e.message); } setBusy(false); };
   const upload = files => run(async () => {
+    if (!files.length) throw new Error('Koi file select nahi hui.');
+    const bad = files.filter(f => !/\.(apk|apks|xapk|apkm)$/i.test(f.name));
+    if (bad.length) throw new Error('Sirf .apk, .apks, .xapk ya .apkm files chalti hain. Ye nahi chali: ' + bad.map(f => f.name).join(', '));
     for (const f of files) { const b = new FormData(); b.append('file', f); await api('/upload', { method: 'POST', body: b }); }
   });
   return <>
     <div className="card"><h2>Upload APK (offline bhi)</h2>
-      <div className={'drop' + (over ? ' over' : '')} onClick={() => input.current.click()}
+      <div className={'drop' + (over ? ' over' : '')} role="button" tabIndex={0} aria-label="Upload APK files" onClick={() => input.current.click()} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.current.click(); } }}
         onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
         onDrop={e => { e.preventDefault(); setOver(false); upload([...e.dataTransfer.files]); }}>
         {busy ? 'Working…' : 'Files yahan drop karo ya click karo'}
         <div className="dim">.apk · .apks · .xapk · .apkm · multiple files</div>
       </div>
-      <input ref={input} type="file" multiple hidden accept=".apk,.apks,.xapk,.apkm" onChange={e => { upload([...e.target.files]); e.target.value = ''; }} />
+      <input ref={input} type="file" multiple hidden onChange={e => { upload([...e.target.files]); e.target.value = ''; }} />
     </div>
     <div className="card"><h2>Play Store / F-Droid / direct link</h2>
       <form className="row" onSubmit={e => { e.preventDefault(); run(() => api('/fetch', { method: 'POST', body: { target, source } })); }}>
@@ -189,6 +205,10 @@ const Icon = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true" focusable="f
 const Mark = () => <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="#c6a667" strokeWidth="1.6" strokeDasharray="1.2 2.4" /><path d="M10 16.5l4 4 8-9" fill="none" stroke="#c6a667" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const store = { get: () => { try { return localStorage.getItem('apptester-theme'); } catch { return null; } }, set: v => { try { localStorage.setItem('apptester-theme', v); } catch { /* ignore */ } } };
 export default function App() {
+  // a file dropped outside a drop zone must never make the browser open or download it and leave the app
+  useEffect(() => { const stop = e => { if (e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files')) e.preventDefault(); };
+    window.addEventListener('dragover', stop); window.addEventListener('drop', stop);
+    return () => { window.removeEventListener('dragover', stop); window.removeEventListener('drop', stop); }; }, []);
   const [tab, setTab] = useState('Preview'), [jobs, setJobs] = useState([]), [online, setOnline] = useState(null), [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(() => store.get() || document.documentElement.dataset.theme || 'dark');
   useEffect(() => { document.documentElement.dataset.theme = theme; store.set(theme); }, [theme]);

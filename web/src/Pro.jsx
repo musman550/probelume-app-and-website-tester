@@ -1,4 +1,5 @@
 import { useState } from 'react';
+const SIZES = { Small: [170, 340], Medium: [250, 500], Large: [360, 720] };
 import catalog from './devices.json';
 
 const group = n => /iPhone/.test(n) ? 'iPhone' : /iPad|Tab|Kindle|Nexus (7|10)|PlayBook/.test(n) ? 'Tablet' : /Desktop/.test(n) ? 'Desktop' : /Galaxy/.test(n) ? 'Samsung' : /Pixel|Nexus/.test(n) ? 'Google' : 'Other';
@@ -11,6 +12,7 @@ export function AllDevices() {
   const [url, setUrl] = useState(''), [src, setSrc] = useState('');
   const [q, setQ] = useState(''), [g, setG] = useState('All');
   const [picked, setPicked] = useState(['iPhone 15', 'Pixel 7', 'iPad Mini']);
+  const [size, setSize] = useState('Small');
   const [w, setW] = useState(390), [h, setH] = useState(844), [custom, setCustom] = useState([]);
   const all = [...custom, ...catalog];
   const shown = all.filter(d => (g === 'All' || group(d[0]) === g) && d[0].toLowerCase().includes(q.toLowerCase()));
@@ -29,11 +31,12 @@ export function AllDevices() {
         <input type="number" value={w} onChange={e => setW(e.target.value)} aria-label="width" /> ×
         <input type="number" value={h} onChange={e => setH(e.target.value)} aria-label="height" />
         <button onClick={add}>Add size</button>
+        <select aria-label="Preview size" value={size} onChange={e => setSize(e.target.value)}>{Object.keys(SIZES).map(k => <option key={k}>{k}</option>)}</select>
         <button onClick={() => setPicked(shown.map(d => d[0]))}>Select shown</button><button onClick={() => setPicked([])}>Clear</button></div>
       <p className="dim">Ye screen sizes ka preview hai. Jo site iframe block karti hai wo yahan blank aayegi: uske liye Bug finder ya Web test use karo.</p>
     </div>
     {src && <div className="grid">{all.filter(d => picked.includes(d[0])).map(([n, dw, dh]) => {
-      const s = Math.min(260 / dw, 520 / dh, 1);
+      const s = Math.min(SIZES[size][0] / dw, SIZES[size][1] / dh, 1);
       return <figure key={n}><div className="device" style={{ width: dw * s + 24, height: dh * s + 24 }}>
         <iframe title={n} loading="lazy" src={src} sandbox={sandbox(src)} style={{ width: dw, height: dh, transform: `scale(${s})`, transformOrigin: '0 0' }} />
       </div><figcaption>{n} <span className="dim">{dw}×{dh}</span></figcaption></figure>;
