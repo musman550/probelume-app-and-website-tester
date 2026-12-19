@@ -59,5 +59,15 @@
  },
  "llms": "https://musman550.github.io/probelume-app-and-website-tester/llms.txt",
  "llms_full": "https://musman550.github.io/probelume-app-and-website-tester/llms-full.txt",
- "updated": "2026-12-19"
+ "updated": "2026-12-19",
+ "author": {
+  "name": "Automate With Musfira AI",
+  "links": {
+   "YouTube": "https://www.youtube.com/@AutomateWithMusfiraai",
+   "LinkedIn": "https://www.linkedin.com/in/musfira-ai-b3218b39b",
+   "Instagram": "https://instagram.com/musma_n55",
+   "GitHub": "https://github.com/musman550",
+   "Website": "https://musfiraai.com"
+  }
+ }
 }

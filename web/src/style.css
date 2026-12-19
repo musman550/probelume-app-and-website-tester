@@ -24,6 +24,7 @@ nav button.on svg{color:var(--brass)}
 .status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);padding:0 6px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--dim)}.status.up i{background:var(--ok)}.status.down i{background:var(--bad)}
 .sitelink{color:var(--dim);text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:10px;text-align:center;font-weight:500}.sitelink:hover{color:var(--text);border-color:var(--line-brass)}
+.follow{display:flex;flex-wrap:wrap;gap:6px 12px;padding:0 6px;font-size:13px}.follow a{color:var(--dim);text-decoration:none}.follow a:hover{color:var(--text);text-decoration:underline}
 .theme{display:flex;align-items:center;justify-content:center;gap:8px}
 .theme svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
 .content{min-width:0}

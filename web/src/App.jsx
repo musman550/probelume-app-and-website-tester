@@ -184,6 +184,7 @@ const SUB = { 'Preview': 'See any page at real phone, tablet and desktop sizes. 
   'APK test': 'Upload an Android app or fetch one from a store link, then run a security scan.', 'Web test': 'Run a page across browsers and devices and compare the results.',
   'Visual diff': 'Compare two versions of a page and see exactly what changed.', 'Flows': 'Build a login or checkout test with no code and see where it breaks.',
   'Monitors': 'Re-check a page on a schedule and get an alert when the score drops.', 'Devices': 'Control a connected Android emulator or phone from the browser.', 'History': 'Every test you have run, with reports you can share.' };
+const SOCIALS = [['YouTube', 'https://www.youtube.com/@AutomateWithMusfiraai'], ['LinkedIn', 'https://www.linkedin.com/in/musfira-ai-b3218b39b'], ['Instagram', 'https://instagram.com/musma_n55'], ['GitHub', 'https://github.com/musman550'], ['Website', 'https://musfiraai.com']];
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={d} /></svg>;
 const Mark = () => <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="#c6a667" strokeWidth="1.6" strokeDasharray="1.2 2.4" /><path d="M10 16.5l4 4 8-9" fill="none" stroke="#c6a667" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const store = { get: () => { try { return localStorage.getItem('apptester-theme'); } catch { return null; } }, set: v => { try { localStorage.setItem('apptester-theme', v); } catch { /* ignore */ } } };
@@ -208,7 +209,7 @@ export default function App() {
           {ts.map(t => <button key={t} className={t === tab ? 'on' : ''} aria-current={t === tab ? 'page' : undefined} onClick={() => pick(t)}><Icon d={ICONS[t]} />{t}</button>)}</div>)}</nav>
         <div className="side-foot">
           <div className={'status ' + (online === null ? '' : online ? 'up' : 'down')} role="status"><i />{online === null ? 'Connecting' : online ? 'Backend connected' : 'Backend offline'}</div>
-          {toggle}<a className="sitelink" href={location.pathname.endsWith('demo.html') ? './' : '/site/'}>Website</a>
+          {toggle}<div className="follow" aria-label="Follow the author">{SOCIALS.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noopener noreferrer">{n}</a>)}</div><a className="sitelink" href={location.pathname.endsWith('demo.html') ? './' : '/site/'}>Website</a>
         </div>
       </aside>
       {open && <div className="scrim" onClick={() => setOpen(false)} />}

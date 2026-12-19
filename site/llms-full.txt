@@ -417,7 +417,7 @@ URL: https://musman550.github.io/probelume-app-and-website-tester/about.html
 URL: https://musman550.github.io/probelume-app-and-website-tester/contact.html
 
 ## How do I reach the author?
- Through Automate With Musfira AI on YouTube . Comments and community posts are read.
+ Through Automate With Musfira AI on YouTube , LinkedIn , Instagram or GitHub issues . The author's website is musfiraai.com .
 
 ## What should a bug report include?
  What you did, step by step

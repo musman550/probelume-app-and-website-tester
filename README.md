@@ -56,3 +56,6 @@ Needs Docker with Compose v2. Copy `.env.example` to `.env` to set a password, a
 
 ## "Unexpected token '<'" error
 It means the page was opened without the backend (for example `preview.html` from disk). Start the app with `./run.sh start` and open http://localhost:8000.
+
+## Author
+Built by **Automate With Musfira AI**. [Website](https://musfiraai.com) | [YouTube](https://www.youtube.com/@AutomateWithMusfiraai) | [LinkedIn](https://www.linkedin.com/in/musfira-ai-b3218b39b) | [Instagram](https://instagram.com/musma_n55) | [GitHub](https://github.com/musman550)
