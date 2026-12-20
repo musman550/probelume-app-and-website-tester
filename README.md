@@ -59,3 +59,15 @@ It means the page was opened without the backend (for example `preview.html` fro
 
 ## Author
 Built by **Automate With Musfira AI**. [Website](https://musfiraai.com) | [YouTube](https://www.youtube.com/@AutomateWithMusfiraai) | [LinkedIn](https://www.linkedin.com/in/musfira-ai-b3218b39b) | [Instagram](https://instagram.com/musma_n55) | [GitHub](https://github.com/musman550)
+
+<!-- BRANDING:START -->
+
+---
+
+🌐 Website: [musfiraai.com](https://musfiraai.com/)
+
+* ▶️ YouTube: [Automate With Musfira AI](https://www.youtube.com/@automatewithmusfiraai)
+* 💼 LinkedIn: [Musfira AI](https://www.linkedin.com/in/musfira-ai-b3218b39b)
+* 📸 Instagram: [@musma_n55](https://instagram.com/musma_n55)
+
+<!-- BRANDING:END -->
