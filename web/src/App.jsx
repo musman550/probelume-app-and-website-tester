@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Visual, Flows, Monitors, V3Result } from './V3.jsx';
+import { analyzeApk } from './apkLocal.js';
 import { AllDevices, BugFinder, Ai, AuditResult, ApkSecurity } from './Pro.jsx';
 
-const OFFLINE = 'Backend se connect nahi hua. App ko server se kholo: project folder mein ./run.sh start chalao, phir http://localhost:8000 kholo. preview.html file se sirf Preview aur All devices chalte hain.';
+const OFFLINE = 'Backend se connect nahi hua (link se fetch ke liye server chahiye; ya APK download karke APK test tab mein drop karo, woh browser mein hi check ho jati hai). App ko server se kholo: project folder mein ./run.sh start chalao, phir http://localhost:8000 kholo. preview.html file se sirf Preview aur All devices chalte hain.';
 const api = async (path, opts = {}) => {
   const json = opts.body && !(opts.body instanceof FormData);
   const res = await fetch('/api' + path, { ...opts,
@@ -36,13 +37,15 @@ const ENGINES = [['chromium','Chrome / Edge / Opera / Brave'],['firefox','Firefo
 
 function Preview() {
   const [url, setUrl] = useState(''), [src, setSrc] = useState('');
-  const [i, setI] = useState(1), [rot, setRot] = useState(false);
+  const [i, setI] = useState(1), [rot, setRot] = useState(false), [note, setNote] = useState('');
   const [w, h] = rot ? [PRESETS[i][2], PRESETS[i][1]] : [PRESETS[i][1], PRESETS[i][2]];
   const [zoom, setZoom] = useState('fit'), [boxRef, box] = useBox();
   const fit = Math.min(1, (box.w - 40) / (w + 24), (box.h - 24) / (h + 24));
   const s = Math.max(0.1, zoom === 'fit' ? fit : +zoom);
   const file = e => {
     const f = e.target.files[0]; if (!f) return;
+    if (/\.(apk|apks|xapk|apkm)$/i.test(f.name)) { setNote('Ye Android app file hai. APK test tab mein daalo, wahan browser mein hi check ho jati hai.'); return; }
+    setNote('');
     if (src.startsWith('blob:')) URL.revokeObjectURL(src);
     setSrc(URL.createObjectURL(new Blob([f], { type: 'text/html' })));
   };
@@ -52,7 +55,8 @@ function Preview() {
       <input type="text" placeholder="https://your-site.com ya http://localhost:5173" value={url} onChange={e => setUrl(e.target.value)} />
       <button className="primary">Open</button>
     </form>
-    <div className="row"><label className="dim">Ya offline HTML file: <input type="file" accept=".html,.htm" onChange={file} /></label></div>
+    {note && <div className="msg">{note}</div>}
+    <div className="row"><label className="dim">Ya offline HTML file: <input type="file" onChange={file} /></label></div>
     <div className="row">
       <select aria-label="Device preset" value={i} onChange={e => setI(+e.target.value)}>{PRESETS.map((p, n) => <option key={p[0]} value={n}>{p[0]} ({p[1]}×{p[2]})</option>)}</select>
       <button onClick={() => setRot(!rot)}>Rotate</button>
@@ -65,15 +69,20 @@ function Preview() {
   </div>;
 }
 
-function Apk({ done }) {
+function Apk({ done, online }) {
   const [target, setTarget] = useState(''), [source, setSource] = useState('apk-pure');
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [over, setOver] = useState(false);
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [over, setOver] = useState(false), [local, setLocal] = useState([]), [step, setStep] = useState('');
   const input = useRef();
-  const run = async fn => { setBusy(true); setErr(''); try { await fn(); done(); } catch (e) { setErr(e.message); } setBusy(false); };
+  const run = async fn => { setBusy(true); setErr(''); try { if ((await fn()) !== 'local') done(); } catch (e) { setErr(e.message); } setBusy(false); };
   const upload = files => run(async () => {
     if (!files.length) throw new Error('Koi file select nahi hui.');
     const bad = files.filter(f => !/\.(apk|apks|xapk|apkm)$/i.test(f.name));
     if (bad.length) throw new Error('Sirf .apk, .apks, .xapk ya .apkm files chalti hain. Ye nahi chali: ' + bad.map(f => f.name).join(', '));
+    if (online !== true) {   // no backend: check right here in the browser
+      setLocal([]); const out = [];
+      for (const f of files) { try { out.push(await analyzeApk(f, setStep)); } catch (e) { out.push({ file: f.name, error: e.message }); } setLocal([...out]); }
+      setStep(''); return 'local';
+    }
     for (const f of files) { const b = new FormData(); b.append('file', f); await api('/upload', { method: 'POST', body: b }); }
   });
   return <>
@@ -81,7 +90,7 @@ function Apk({ done }) {
       <div className={'drop' + (over ? ' over' : '')} role="button" tabIndex={0} aria-label="Upload APK files" onClick={() => input.current.click()} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.current.click(); } }}
         onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
         onDrop={e => { e.preventDefault(); setOver(false); upload([...e.dataTransfer.files]); }}>
-        {busy ? 'Working…' : 'Files yahan drop karo ya click karo'}
+        {busy ? (step || 'Working…') : 'Files yahan drop karo ya click karo'}
         <div className="dim">.apk · .apks · .xapk · .apkm · multiple files</div>
       </div>
       <input ref={input} type="file" multiple hidden onChange={e => { upload([...e.target.files]); e.target.value = ''; }} />
@@ -94,7 +103,30 @@ function Apk({ done }) {
       </form>
     </div>
     {err && <div className="msg">{err}</div>}
+    {online !== true && <p className="dim">Backend chal nahi raha, isliye file seedha is browser mein check hoti hai (kuch upload nahi hota). Link se fetch aur emulator test ke liye <code>./run.sh start</code> chalao.</p>}
+    {local.map((r, n) => <LocalApk key={n} r={r} />)}
   </>;
+}
+
+const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+function LocalApk({ r }) {
+  if (r.error) return <div className="card"><h2>{r.file}</h2><div className="msg">{r.error}</div></div>;
+  const sev = ['critical', 'high', 'medium', 'low'];
+  const F = [...r.findings].sort((x, y) => sev.indexOf(x.severity) - sev.indexOf(y.severity));
+  return <div className="card"><h2>{r.package} <span className="dim">{r.versionName} ({r.versionCode})</span></h2>
+    <p className="dim">{r.file} · {fmtSize(r.size)} · checked in your browser, nothing uploaded{r.bundle ? ' · bundle with ' + r.bundle.parts.length + ' parts, base APK checked' : ''}</p>
+    <div className="checks">
+      <div><b>{r.minSdk ?? '?'} → {r.targetSdk ?? '?'}</b><span>Min and target SDK</span></div>
+      <div><b>{r.permissions.length}</b><span>Permissions, {r.dangerous.length} sensitive</span></div>
+      <div><b>{r.components}</b><span>Components, {r.exported} exported</span></div>
+      <div><b>{r.abis.length ? r.abis.join(', ') : 'none'}</b><span>Native code (ABIs), {r.dex} dex</span></div>
+    </div>
+    {r.sha256 && <p className="dim">SHA-256 <code>{r.sha256}</code></p>}
+    <h3>Findings <span className="dim">({F.length}, {r.filesScanned} files scanned for keys)</span></h3>
+    {F.length ? F.map((f, n) => <div key={n} className={'finding ' + f.severity}><b>{f.severity}</b> {f.title}<div className="dim">Fix: {f.fix}</div></div>) : <p className="ok">Koi issue nahi mila.</p>}
+    {r.dangerous.length > 0 && <><h3>Sensitive permissions</h3><div className="chips">{r.dangerous.map(p => <span key={p} className="shot">{p.replace('android.permission.', '')}</span>)}</div></>}
+    <details><summary>All {r.permissions.length} permissions</summary><pre>{r.permissions.join('\n')}</pre></details>
+  </div>;
 }
 
 function Web({ done }) {
@@ -200,7 +232,7 @@ const SUB = { 'Preview': 'See any page at real phone, tablet and desktop sizes. 
   'APK test': 'Upload an Android app or fetch one from a store link, then run a security scan.', 'Web test': 'Run a page across browsers and devices and compare the results.',
   'Visual diff': 'Compare two versions of a page and see exactly what changed.', 'Flows': 'Build a login or checkout test with no code and see where it breaks.',
   'Monitors': 'Re-check a page on a schedule and get an alert when the score drops.', 'Devices': 'Control a connected Android emulator or phone from the browser.', 'History': 'Every test you have run, with reports you can share.' };
-const SOCIALS = [['YouTube', 'https://www.youtube.com/@AutomateWithMusfiraai'], ['LinkedIn', 'https://www.linkedin.com/in/musfira-ai-b3218b39b'], ['Instagram', 'https://instagram.com/musma_n55'], ['GitHub', 'https://github.com/musman550'], ['Website', 'https://musfiraai.com']];
+const SOCIALS = [['YouTube', 'https://www.youtube.com/@AutomateWithMusfiraai'], ['LinkedIn', 'https://www.linkedin.com/in/musfira-ai-b3218b39b'], ['Instagram', 'https://instagram.com/musma_n55'], ['GitHub', 'https://github.com/musman550'], ['musfiraai.com', 'https://musfiraai.com']];
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={d} /></svg>;
 const Mark = () => <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="#c6a667" strokeWidth="1.6" strokeDasharray="1.2 2.4" /><path d="M10 16.5l4 4 8-9" fill="none" stroke="#c6a667" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const store = { get: () => { try { return localStorage.getItem('apptester-theme'); } catch { return null; } }, set: v => { try { localStorage.setItem('apptester-theme', v); } catch { /* ignore */ } } };
@@ -242,7 +274,7 @@ export default function App() {
           {tab === 'Preview' && <Preview />}
           {tab === 'All devices' && <AllDevices />}
           {tab === 'Bug finder' && <BugFinder api={api} done={done} />}
-          {tab === 'APK test' && <Apk done={done} />}
+          {tab === 'APK test' && <Apk done={done} online={online} />}
           {tab === 'Web test' && <Web done={done} />}
           {tab === 'Visual diff' && <Visual api={api} done={done} />}
           {tab === 'Flows' && <Flows api={api} done={done} />}
