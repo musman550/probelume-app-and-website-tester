@@ -1,0 +1,10 @@
+{
+  "devices": ["iPhone 15", "Desktop FHD"],
+  "overall": 80,
+  "categories": { "accessibility": 90, "security": 70 },
+  "max_critical": 0,
+  "max_high": 3,
+  "max_co2_g": 1.0,
+  "max_transfer_kb": 2500,
+  "no_new_high": true
+}

@@ -1,3 +1,5 @@
+> v3.2 adds a second research round with 185 more tools: see [COMPETITORS-v3.2.md](COMPETITORS-v3.2.md).
+
 # Probelume vs 50 tools (Dec 2026)
 
 | # | Tool | Type | Access | Best at |

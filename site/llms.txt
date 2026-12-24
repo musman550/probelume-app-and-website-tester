@@ -9,7 +9,7 @@ Probelume is a free, self-hosted tester for Android apps and websites. It is not
 - [Devices](https://musman550.github.io/probelume-app-and-website-tester/devices.html): Phones, tablets and desktops available for website preview and testing in Probelume.
 - [Bug finder](https://musman550.github.io/probelume-app-and-website-tester/bug-finder.html): Find JavaScript errors, broken links, UI problems and accessibility issues on any page.
 - [SEO, GEO, AEO](https://musman550.github.io/probelume-app-and-website-tester/seo-geo-aeo.html): What SEO, GEO and AEO mean, how they differ and what Probelume checks for each.
-- [Compare](https://musman550.github.io/probelume-app-and-website-tester/compare.html): An honest comparison of Probelume with 50 app and website testing tools, including where they are better.
+- [Compare](https://musman550.github.io/probelume-app-and-website-tester/compare.html): An honest comparison of Probelume with 50 app and website testing tools, plus what 185 more tools show, including where they are better.
 - [Docs](https://musman550.github.io/probelume-app-and-website-tester/docs.html): Install Probelume with Docker, connect a phone, enable the emulator, AI explanations, alerts and the CI check.
 - [FAQ](https://musman550.github.io/probelume-app-and-website-tester/faq.html): Answers about price, privacy, iOS support, devices and AI in Probelume.
 - [About](https://musman550.github.io/probelume-app-and-website-tester/about.html): Who builds Probelume and why.

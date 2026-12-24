@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Visual, Flows, Monitors, V3Result } from './V3.jsx';
 import { analyzeApk } from './apkLocal.js';
-import { AllDevices, BugFinder, Ai, AuditResult, ApkSecurity } from './Pro.jsx';
+import { AllDevices, BugFinder, Ai, AuditResult, ApkSecurity, AuditDiff } from './Pro.jsx';
 
 const OFFLINE = 'Backend se connect nahi hua (link se fetch ke liye server chahiye; ya APK download karke APK test tab mein drop karo, woh browser mein hi check ho jati hai). App ko server se kholo: project folder mein ./run.sh start chalao, phir http://localhost:8000 kholo. preview.html file se sirf Preview aur All devices chalte hain.';
 const api = async (path, opts = {}) => {
@@ -124,6 +124,8 @@ function LocalApk({ r }) {
     {r.sha256 && <p className="dim">SHA-256 <code>{r.sha256}</code></p>}
     <h3>Findings <span className="dim">({F.length}, {r.filesScanned} files scanned for keys)</span></h3>
     {F.length ? F.map((f, n) => <div key={n} className={'finding ' + f.severity}><b>{f.severity}</b> {f.title}<div className="dim">Fix: {f.fix}</div></div>) : <p className="ok">Koi issue nahi mila.</p>}
+    {r.trackers?.length > 0 && <><h3>Ad / analytics SDKs found</h3><div className="chips">{r.trackers.map(t => <span key={t} className="shot">{t}</span>)}</div><p className="dim">Matched by class name against a short list, so other SDKs may exist.</p></>}
+    {r.deepLinks?.length > 0 && <details><summary>{r.deepLinks.length} deep links</summary><pre>{r.deepLinks.map(l => l.url + (l.autoVerify ? '  (verified)' : '')).join('\n')}</pre></details>}
     {r.dangerous.length > 0 && <><h3>Sensitive permissions</h3><div className="chips">{r.dangerous.map(p => <span key={p} className="shot">{p.replace('android.permission.', '')}</span>)}</div></>}
     <details><summary>All {r.permissions.length} permissions</summary><pre>{r.permissions.join('\n')}</pre></details>
   </div>;
@@ -163,18 +165,21 @@ function Result({ j }) {
       <details><summary>{t.console_errors.length} console errors · {t.failed_requests.length} failed requests</summary>
         <pre>{[...t.console_errors, ...t.failed_requests].join('\n') || 'Clean'}</pre></details></>}
   </div>)}</div>;
-  return <><ApkSecurity items={r.security} /><Ai api={api} id={j.id} /><details><summary>{r.app_name} · {r.package} · v{r.version} · {r.size_mb} MB · SDK {r.min_sdk}→{r.target_sdk} · {r.dangerous.length} dangerous permissions</summary>
+  return <><ApkSecurity items={r.security} trackers={r.trackers} links={r.deep_links} abis={r.native_abis} /><Ai api={api} id={j.id} /><details><summary>{r.app_name} · {r.package} · v{r.version} · {r.size_mb} MB · SDK {r.min_sdk}→{r.target_sdk} · {r.dangerous.length} dangerous permissions</summary>
     <pre>{JSON.stringify(r, null, 2)}</pre></details></>;
 }
 
 function History({ jobs, reload }) {
   const del = async id => { if (!confirm('Delete this test?')) return; try { await api('/jobs/' + id, { method: 'DELETE' }); reload(); } catch (e) { alert(e.message); } };
   const save = j => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: 'application/json' })); a.download = `report-${j.id}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href)); };
+  const [diffs, setDiffs] = useState({});
+  const showDiff = async id => { try { const r = await api(`/jobs/${id}/diff`); setDiffs(x => ({ ...x, [id]: { r } })); } catch (e) { setDiffs(x => ({ ...x, [id]: { err: e.message } })); } };
   if (!jobs.length) return <div className="card dim">Abhi koi test nahi chala.</div>;
   return jobs.map(j => <div className="card" key={j.id}>
     <div className="row"><b style={{ flex: 1, overflowWrap: 'anywhere' }}>{j.label}</b>
       <span className={j.status === 'done' ? 'ok' : j.status === 'failed' ? 'bad' : 'dim'}>{j.status}</span>
-      <button onClick={() => save(j)}>Report</button>{j.status === 'done' && <a className="btnlink" href={`/api/jobs/${j.id}/report`} target="_blank" rel="noreferrer">Client report</a>}<button onClick={() => del(j.id)}>Delete</button></div>
+      <button onClick={() => save(j)}>Report</button>{j.kind === 'audit' && j.status === 'done' && <button onClick={() => showDiff(j.id)}>Compare with previous</button>}{j.status === 'done' && <a className="btnlink" href={`/api/jobs/${j.id}/report`} target="_blank" rel="noreferrer">Client report</a>}<button onClick={() => del(j.id)}>Delete</button></div>
+    {diffs[j.id]?.err && <div className="msg">{diffs[j.id].err}</div>}{diffs[j.id]?.r && <AuditDiff d={diffs[j.id].r} />}
     <Result j={j} /></div>);
 }
 
@@ -266,8 +271,8 @@ export default function App() {
       </aside>
       {open && <div className="scrim" onClick={() => setOpen(false)} />}
       <div className="content">
-        <div className="top"><div className="brand"><Mark />Probelume</div>
-          <button onClick={() => setOpen(true)} aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button></div>
+        <header className="top"><div className="brand"><Mark />Probelume</div>
+          <button onClick={() => setOpen(true)} aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button></header>
         <main id="main">
           <h1 className="pagetitle">{tab}</h1><p className="pagesub">{SUB[tab]}</p>
           {online === false && tab !== 'Preview' && tab !== 'All devices' && <div className="notice">Backend connected nahi. Project folder me chalao: <code>./run.sh start</code> phir http://localhost:8000 kholo.</div>}

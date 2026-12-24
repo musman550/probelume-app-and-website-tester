@@ -1,5 +1,5 @@
 """v3: visual regression, no-code flows, scheduled monitors + alerts, client reports, password."""
-import base64, hmac, html, os, threading, time
+import base64, hmac, html, os, re, threading, time
 from urllib.parse import urlparse
 import requests
 from bson import ObjectId
@@ -126,6 +126,25 @@ pre{{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}}figure{{margin:
 <header><h1>{e(brand)}: test report</h1><small>{e(j['label'])} · {e(when)} · report {e(j['_id'])}</small></header>
 {rows}{pics}</html>"""
 
+# ---------- audit diff ----------
+def finding_key(f):
+    """Same finding across runs: category plus title with every number masked ("5 broken images" == "3 broken images")."""
+    return f["category"], re.sub(r"\d+(\.\d+)?", "#", f["title"])
+
+def diff_audits(after, before):
+    a = {finding_key(f): f for f in after["findings"]}
+    b = {finding_key(f): f for f in before["findings"]}
+    order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+    pick = lambda keys, src: sorted((src[k] for k in keys), key=lambda f: order.get(f["severity"], 9))
+    brief = lambda f: {"category": f["category"], "severity": f["severity"], "title": f["title"]}
+    return {"score_delta": after["overall"] - before["overall"],
+            "before": {"overall": before["overall"], "scores": before["scores"]},
+            "after": {"overall": after["overall"], "scores": after["scores"]},
+            "category_delta": {c: after["scores"][c] - before["scores"].get(c, after["scores"][c]) for c in after["scores"]},
+            "new": [brief(f) for f in pick(a.keys() - b.keys(), a)],
+            "fixed": [brief(f) for f in pick(b.keys() - a.keys(), b)],
+            "unchanged": [brief(f) for f in pick(a.keys() & b.keys(), a)]}
+
 # ---------- api side ----------
 def public_monitor(m):
     m["id"] = str(m.pop("_id")); return m
@@ -170,6 +189,22 @@ def register(app, get_job):
         if not db.monitors.delete_one({"_id": ObjectId(mid)}).deleted_count: abort(404, "monitor not found")
         db.jobs.update_many({"monitor": ObjectId(mid)}, {"$unset": {"monitor": ""}})
         return {"ok": True}
+
+    @bp.get("/api/jobs/<jid>/diff")
+    def diff(jid):
+        """Compare an audit with another run (?against=<job id>) or, by default, the latest earlier run of the same page and device."""
+        j = get_job(jid)
+        if j["kind"] != "audit" or j["status"] != "done": abort(409, "only a finished audit can be compared")
+        other = request.args.get("against")
+        if other:
+            if not ObjectId.is_valid(other): abort(400, "against must be a job id")
+            o = get_job(other)
+            if o["kind"] != "audit" or o["status"] != "done": abort(409, "the other job must be a finished audit")
+        else:
+            o = db.jobs.find_one({"kind": "audit", "status": "done", "input.url": j["input"]["url"],
+                                  "input.device": j["input"].get("device"), "created": {"$lt": j["created"]}}, sort=[("created", -1)])
+            if not o: abort(404, "no earlier run of this page on this device to compare with")
+        return jsonify(against=str(o["_id"]), **diff_audits(j["result"], o["result"]))
 
     @bp.get("/api/jobs/<jid>/report")
     def report(jid):

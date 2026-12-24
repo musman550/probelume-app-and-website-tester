@@ -34,6 +34,20 @@ Free, self-hosted app and website tester: APK analysis, Android device control, 
 100+ device previews, bug / UI-UX / accessibility / SEO / GEO / AEO audit, visual regression,
 no-code flows, scheduled monitors with alerts, client reports, optional AI explanations.
 
+## New in v3.2
+
+Research: 185 more tools were read (149 from the vendor's own page). The gaps they left became this release. The list is in [COMPETITORS-v3.2.md](COMPETITORS-v3.2.md) and the data in `docs/research/`. The plan is in [PLAN-v3.2.md](PLAN-v3.2.md).
+
+- **AI crawler view**: robots.txt verdict for 11 AI bots, and how much text exists before JavaScript runs.
+- **Privacy before consent**: tracking cookies and tracker requests present on first load.
+- **Accessibility extras**: layout at 320 px, endless animations under reduced motion, page language or direction that does not match the script (Urdu, Arabic, Hindi).
+- **Carbon estimate** per page view (an estimate, with the model shown).
+- **Compare with previous run**: new, fixed and unchanged findings (History tab, or `GET /api/jobs/<id>/diff`).
+- **CI budgets**: `python3 ci/check.py URL --budget ci/budget.example.json` checks scores, limits and devices, and fails the build with reasons.
+- **APK extras**: 64-bit libraries, 16 KB page-size alignment, network security config, deep links, and known ad or analytics SDKs. The in-browser analyzer gives the same findings as the server.
+
+Tests: `python3 tests/test_budget.py` and `python3 tests/test_apk_v32.py`.
+
 ## Run
 ```bash
 bash run.sh start      # http://localhost:8000   (website: /site/)

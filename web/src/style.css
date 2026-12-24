@@ -100,3 +100,9 @@ details>summary{cursor:pointer}
  main{padding:26px 16px 60px}.card{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* v3.2 result panels */
+.extras{margin:10px 0}.extras details{margin:8px 0}.extras summary{cursor:pointer}
+.chips .shot{padding:4px 11px;border-radius:999px;font-size:12.5px}
+.audit .sect{margin:10px 0 4px;font-size:1.05rem}
+.extras .chips,.audit .chips{max-height:none;overflow:visible}

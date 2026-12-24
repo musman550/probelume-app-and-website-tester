@@ -72,9 +72,10 @@ export function AuditResult({ r }) {
   const [cat, setCat] = useState('');
   const list = r.findings.filter(f => !cat || f.category === cat).sort((a, b) => ORDER[a.severity] - ORDER[b.severity]);
   return <div className="audit">
-    <p className="dim">{r.device} · LCP {r.metrics.lcp_ms} ms · CLS {r.metrics.cls} · {r.metrics.requests} requests · {r.metrics.transfer_kb} KB</p>
+    <p className="dim">{r.device} · LCP {r.metrics.lcp_ms} ms · CLS {r.metrics.cls} · {r.metrics.requests} requests · {r.metrics.transfer_kb} KB{r.metrics.co2_g !== undefined && <> · ~{r.metrics.co2_g} g CO2/view (estimate)</>}</p>
     <div className="scores"><button className={!cat ? 'on' : ''} onClick={() => setCat('')}><b>{r.overall}</b>overall</button>
       {Object.entries(r.scores).map(([k, v]) => <button key={k} className={k === cat ? 'on' : ''} onClick={() => setCat(k)}><b className={v >= 80 ? 'ok' : v >= 50 ? 'warn' : 'bad'}>{v}</b>{k}</button>)}</div>
+    <Extras x={r.extras} m={r.metrics} />
     {list.map((f, n) => <details key={n} className={'finding ' + f.severity}><summary><span>{f.severity}</span>{f.title}</summary>
       {f.detail && <pre>{f.detail}</pre>}<p>Fix: {f.fix}</p></details>)}
     {!list.length && <p className="ok">Is category me koi issue nahi mila.</p>}
@@ -82,8 +83,33 @@ export function AuditResult({ r }) {
   </div>;
 }
 
-export function ApkSecurity({ items }) {
+export function ApkSecurity({ items, trackers, links, abis }) {
   if (!items) return null;
   return <div className="audit"><h3>Security scan: {items.length} findings</h3>
-    {items.map((f, n) => <details key={n} className={'finding ' + f.severity}><summary><span>{f.severity}</span>{f.title}</summary><p>Fix: {f.fix}</p></details>)}</div>;
+    {items.map((f, n) => <details key={n} className={'finding ' + f.severity}><summary><span>{f.severity}</span>{f.title}</summary><p>Fix: {f.fix}</p></details>)}
+    {abis && <p className="dim">Native code: {abis.length ? abis.join(', ') : 'none'}</p>}
+    {trackers?.length > 0 && <><h3>Ad / analytics SDKs found</h3><div className="chips">{trackers.map(t => <span key={t} className="shot">{t}</span>)}</div><p className="dim">Matched by class name against a short list, so other SDKs may exist.</p></>}
+    {links?.length > 0 && <details><summary>{links.length} deep links</summary><pre>{links.map(l => l.url + (l.auto_verify ? '  (verified)' : '')).join('\n')}</pre></details>}</div>;
+}
+
+// v3.2 panels: what AI crawlers see, privacy before consent, reflow and reduced motion
+function Extras({ x, m }) {
+  if (!x) return null;
+  const v = x.ai_view, p = x.privacy;
+  return <div className="extras">
+    {v && <details><summary>What AI crawlers see: {v.bots.filter(b => !b.allowed).length} of {v.bots.length} bots blocked{v.js_dependent ? ', content needs JavaScript' : ''}</summary>
+      <p className="dim">{v.robots_txt ? 'Verdicts come from robots.txt.' : 'No robots.txt found, so nothing is blocked.'} Raw HTML has {v.raw_chars} text characters; the rendered page has {v.rendered_chars}.</p>
+      <div className="chips">{v.bots.map(b => <span key={b.bot} className={'shot ' + (b.allowed ? 'ok' : 'bad')}>{b.bot}: {b.allowed ? 'allowed' : 'blocked'}</span>)}</div></details>}
+    {p && <details><summary>Privacy before consent: {p.tracking_cookies.length} tracking cookies, {p.tracker_hosts.length} tracker hosts</summary>
+      <pre>{[...p.tracking_cookies, ...p.tracker_hosts].join('\n') || 'None found on first load.'}</pre></details>}
+    {x.reflow && !x.reflow.error && <p className="dim">320 px reflow: {x.reflow.ok ? 'fits' : 'scrolls sideways (' + x.reflow.scroll_width + ' px)'} · reduced motion: {x.reduced_motion.running_infinite_animations} endless animations, {x.reduced_motion.autoplay_videos} autoplay videos</p>}
+  </div>;
+}
+
+export function AuditDiff({ d }) {
+  const row = (title, list, cls) => list.length > 0 && <details open={cls === 'bad'}><summary className={cls}>{title} ({list.length})</summary><pre>{list.map(f => `${f.severity}  ${f.category}: ${f.title}`).join('\n')}</pre></details>;
+  return <div className="audit"><p className="sect"><b>Change since the previous run: {d.score_delta > 0 ? '+' : ''}{d.score_delta} points ({d.before.overall} to {d.after.overall})</b></p>
+    <p className="dim">Compared with run {d.against}. Numbers inside titles are ignored, so "5 broken images" and "3 broken images" count as the same finding.</p>
+    {row('New findings', d.new, 'bad')}{row('Fixed', d.fixed, 'ok')}{row('Still there', d.unchanged, '')}
+    {!d.new.length && !d.fixed.length && <p className="ok">No change in findings.</p>}</div>;
 }

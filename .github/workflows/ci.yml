@@ -11,11 +11,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Python compiles
-        run: python3 -m py_compile api/*.py site/build.py ci/check.py
+        run: python3 -m py_compile api/*.py site/build.py ci/check.py tests/*.py
       - name: Shell scripts parse
         run: bash -n run.sh && bash -n token.sh && bash -n publish.sh
       - name: Node service parses
         run: node --check browser/server.js && node --check browser/audit.js
+      - name: Unit tests
+        run: pip install lxml && python3 tests/test_budget.py && python3 tests/test_apk_v32.py
       - name: Website builds
         run: python3 site/build.py https://example.github.io/app-tester
       - name: React UI builds

@@ -7,8 +7,15 @@ const req_ = createRequire(import.meta.url);
 const PENALTY = { critical: 25, high: 12, medium: 6, low: 2 };
 const CATS = ['bugs', 'uiux', 'mistakes', 'accessibility', 'seo', 'geo', 'aeo', 'performance', 'security'];
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'];
+// v3.2: wider list used for the per-bot verdict table ("what AI crawlers may fetch")
+const ALL_AI_BOTS = [...AI_BOTS, 'ChatGPT-User', 'Claude-SearchBot', 'Applebot-Extended', 'CCBot', 'Bytespider', 'Meta-ExternalAgent'];
+// Cookie names and hosts that are analytics / advertising. A name or host list can miss some, so results are "found", not "none exist".
+const TRACKER_COOKIE = /^(_ga|_gid|_gat|_gcl_|_fbp|_fbc|_hj|_clck|_clsk|_uet|__utm|ajs_|mp_|_pin_|_ttp|_tt_|IDE$|NID$)/;
+const TRACKER_HOST = /(^|\.)(google-analytics\.com|googletagmanager\.com|doubleclick\.net|facebook\.net|connect\.facebook\.com|hotjar\.com|clarity\.ms|segment\.(io|com)|mixpanel\.com|snap\.licdn\.com|ads-twitter\.com|analytics\.tiktok\.com|static\.ads-twitter\.com|hs-analytics\.net|px\.ads\.linkedin\.com)$/;
+// Sustainable Web Design model constants: 0.81 kWh per GB transferred, 442 g CO2 per kWh (global average grid). An estimate only.
+const co2Grams = kb => +(kb / 1048576 * 0.81 * 442).toFixed(3);
 
-function blockedBots(robots) {
+function blockedBots(robots, list = AI_BOTS) {
   const groups = []; let cur = null, lastUA = false;
   for (const raw of robots.split('\n')) {
     const m = raw.replace(/#.*/, '').trim().match(/^([\w-]+)\s*:\s*(.*)$/);
@@ -22,7 +29,7 @@ function blockedBots(robots) {
       if (cur && k === 'disallow' && v === '/') cur.rootBlocked = true;
     }
   }
-  return AI_BOTS.filter(b => {
+  return list.filter(b => {
     const own = groups.filter(g => g.agents.includes(b.toLowerCase()));
     return (own.length ? own : groups.filter(g => g.agents.includes('*'))).some(g => g.rootBlocked);
   });
@@ -42,6 +49,8 @@ async function audit(pw, devices, o, dir) {
     const add = (category, severity, title, detail, fix) => findings.push({ category, severity, title, detail: String(detail || ''), fix });
     page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
     page.on('pageerror', e => consoleErrors.push(String(e)));
+    const hosts = new Set();
+    page.on('request', q => { try { const h = new URL(q.url()).hostname; if (TRACKER_HOST.test(h)) hosts.add(h); } catch {} });
     page.on('requestfailed', q => failed.push(`${q.failure()?.errorText} ${q.url()}`));
     page.on('response', s => { if (s.status() >= 400) badResponses.push(`${s.status()} ${s.url()}`); });
     await page.addInitScript(() => {
@@ -67,7 +76,8 @@ async function audit(pw, devices, o, dir) {
         title: document.title, description: meta('description'), viewport: meta('viewport'),
         ogTitle: meta('og:title'), ogImage: meta('og:image'), robotsMeta: meta('robots'),
         canonical: document.querySelector('link[rel=canonical]')?.href || '', lang: document.documentElement.lang,
-        h1: q('h1').length, text, scrollWidth: document.documentElement.scrollWidth,
+        h1: q('h1').length, text, dirCss: getComputedStyle(document.body).direction,
+        scripts: { ar: (text.match(/[\u0600-\u06FF]/g) || []).length, dv: (text.match(/[\u0900-\u097F]/g) || []).length, la: (text.match(/[A-Za-z]/g) || []).length }, scrollWidth: document.documentElement.scrollWidth,
         dupIds: [...new Set(ids.filter((x, i) => ids.indexOf(x) !== i))],
         brokenImages: q('img').filter(i => i.complete && i.currentSrc && !i.naturalWidth).map(tag),
         noAlt: q('img:not([alt])').map(tag),
@@ -158,11 +168,54 @@ async function audit(pw, devices, o, dir) {
     for (const [h, sev] of [['content-security-policy', 'medium'], ['x-content-type-options', 'low'], ['strict-transport-security', 'low']])
       if (!headers[h]) add('security', sev, `Missing ${h} header`, '', `Set ${h} on the server or CDN.`);
 
+    // ---- v3.2 additions (all findings stay inside the 9 existing categories) ----
+    const extras = {};
+    // AI crawler view: per-bot robots verdicts + raw-HTML vs rendered text
+    const blockedAll = robots ? blockedBots(robots, ALL_AI_BOTS) : [];
+    extras.ai_view = { robots_txt: robots !== null, bots: ALL_AI_BOTS.map(b => ({ bot: b, allowed: !blockedAll.includes(b) })),
+      raw_chars: rawText.length, rendered_chars: d.text.length, js_dependent: d.text.length > 300 && rawText.length < d.text.length * 0.3 };
+    const extraBlocked = blockedAll.filter(b => !AI_BOTS.includes(b));
+    if (extraBlocked.length) add('geo', 'low', `robots.txt also blocks: ${extraBlocked.join(', ')}`, 'Some of these are training crawlers, so blocking them can be intentional.', 'Keep it if you chose it. Otherwise allow the bots you want to read your pages.');
+    // privacy: cookies and tracker requests present before any interaction
+    const cookies = (await ctx.cookies()).filter(c => TRACKER_COOKIE.test(c.name)).map(c => `${c.name} (${c.domain})`);
+    extras.privacy = { tracking_cookies: cookies, tracker_hosts: [...hosts] };
+    if (cookies.length || hosts.size)
+      add('security', 'medium', `Tracking present before any consent click: ${cookies.length} cookies, ${hosts.size} tracker hosts`,
+        [...cookies, ...[...hosts].map(h => 'request to ' + h)].slice(0, 15).join('\n'),
+        'If your visitors are covered by consent rules (GDPR, ePrivacy), load analytics and ad scripts only after consent. This tool checks what loads, it is not legal advice.');
+    // carbon estimate
+    p.co2_g = co2Grams(p.transfer_kb);
+    if (p.co2_g > 1) add('performance', 'low', `About ${p.co2_g} g CO2 per page view (estimate)`, `${p.transfer_kb} KB transferred. Model: 0.81 kWh/GB and 442 g CO2/kWh.`, 'Compress images, drop unused scripts, cache static files.');
+    // language / direction checks (Urdu, Arabic, Hindi aware)
+    const sc = d.scripts, letters = sc.ar + sc.dv + sc.la || 1, lang = (d.lang || '').toLowerCase().split('-')[0];
+    if (lang) {
+      if (sc.ar / letters > 0.3 && !['ar', 'ur', 'fa', 'ps', 'sd', 'ku', 'ug', 'he'].includes(lang)) add('accessibility', 'medium', `lang="${d.lang}" but most text is Arabic-script`, '', 'Set lang to ur, ar or fa so screen readers pick the right voice (WCAG 3.1.1).');
+      if (sc.dv / letters > 0.3 && !['hi', 'mr', 'ne', 'sa'].includes(lang)) add('accessibility', 'medium', `lang="${d.lang}" but most text is Devanagari`, '', 'Set lang to hi (or mr, ne) on <html> (WCAG 3.1.1).');
+      if (sc.la / letters > 0.8 && ['ur', 'ar', 'hi', 'fa'].includes(lang)) add('accessibility', 'medium', `lang="${d.lang}" but most text is Latin script`, '', 'Use the real language code, or mark the parts that differ with lang on those elements.');
+    }
+    if (sc.ar / letters > 0.3 && d.dirCss !== 'rtl') add('uiux', 'medium', 'Arabic-script text is laid out left-to-right', '', 'Add dir="rtl" on <html> (or the container) so punctuation, lists and alignment follow the script.');
+    // reflow at 320 px (WCAG 1.4.10) and infinite animations under prefers-reduced-motion (WCAG 2.3.3 / 2.2.2) in one extra visit
+    try {
+      const c2 = await browser.newContext({ viewport: { width: 320, height: 256 }, reducedMotion: 'reduce' });
+      const p2 = await c2.newPage();
+      await p2.goto(page.url(), { waitUntil: 'load', timeout: 45000 });
+      await p2.waitForTimeout(800);
+      const r2 = await p2.evaluate(() => ({
+        sw: document.documentElement.scrollWidth,
+        anims: document.getAnimations().filter(a => a.playState === 'running' && a.effect?.getComputedTiming().iterations === Infinity).length,
+        autoplay: [...document.querySelectorAll('video[autoplay]')].filter(v => !v.paused).length }));
+      await c2.close();
+      extras.reflow = { width: 320, scroll_width: r2.sw, ok: r2.sw <= 321 };
+      extras.reduced_motion = { running_infinite_animations: r2.anims, autoplay_videos: r2.autoplay };
+      if (r2.sw > 321) add('accessibility', 'high', `Needs horizontal scrolling at 320 px wide (${r2.sw}px)`, '', 'WCAG 1.4.10 Reflow: content must fit a 320 px wide window without side scrolling. Use fluid widths and wrapping.');
+      if (r2.anims || r2.autoplay) add('accessibility', 'medium', `${r2.anims} endless animations and ${r2.autoplay} autoplay videos ignore prefers-reduced-motion`, '', 'Wrap motion in @media (prefers-reduced-motion: no-preference) and give a pause control.');
+    } catch (e) { extras.reflow = { error: String(e.message).split('\n')[0] }; }
+
     const scores = Object.fromEntries(CATS.map(c => [c, Math.max(0, 100 - findings.filter(f => f.category === c).reduce((s, f) => s + PENALTY[f.severity], 0))]));
     const overall = Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / CATS.length);
     await fs.mkdir(dir, { recursive: true });
     await page.screenshot({ path: path.join(dir, 'audit.png') });
-    return { url: page.url(), status: res.status(), device: o.device, overall, scores, metrics: p, findings, screenshot: `/api/shots/${o.job}/audit.png` };
+    return { url: page.url(), status: res.status(), device: o.device, overall, scores, metrics: p, extras, findings, screenshot: `/api/shots/${o.job}/audit.png` };
   } catch (e) {
     if (timedOut) throw new Error(`audit stopped after ${limit / 1000}s: the page never became responsive (possible infinite loop)`);
     throw e;

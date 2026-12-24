@@ -1,0 +1,3305 @@
+[
+ {
+  "name": "Exodus Privacy",
+  "url": "https://exodus-privacy.eu.org",
+  "summary": "Static tracker/permission report for Android apps from Play/F-Droid, with companion app.",
+  "features": [
+   "Embedded tracker detection (no decompile, signature-based)",
+   "Permission listing per app",
+   "Tracker directory with apps using each",
+   "Public reports + REST API",
+   "Android client shows trackers for installed apps"
+  ],
+  "free_or_oss": "Free; code AGPLv3, data ODbL",
+  "hosting": "both (public instance + Docker self-host)",
+  "notable_unique": "Open tracker signature DB (ETIP) reusable via API",
+  "verification": "verified via fetch Dec 2026",
+  "verified": true,
+  "category": "mobile"
+ },
+ {
+  "name": "Exodus self-host platform (εxodus)",
+  "url": "https://github.com/Exodus-Privacy/exodus",
+  "summary": "Self-hostable platform behind Exodus reports for auditing APK privacy.",
+  "features": [
+   "Docker/manual install",
+   "APK ingest + tracker matching",
+   "Report/API generation"
+  ],
+  "free_or_oss": "Open source AGPLv3",
+  "hosting": "self-hosted",
+  "notable_unique": "Reusable open tracker-signature engine",
+  "verification": "verified via fetch Dec 2026",
+  "verified": true,
+  "category": "mobile"
+ },
+ {
+  "name": "Android Studio APK Analyzer / 16 KB tooling",
+  "url": "https://developer.android.com/guide/practices/page-sizes",
+  "summary": "Google's official 16 KB page-size checks: APK Analyzer alignment column, check_elf_alignment.sh, lint.",
+  "features": [
+   "ELF alignment per .so (arm64-v8a)",
+   "check_elf_alignment.sh CLI",
+   "Android Studio lint warning",
+   "Play deadline: updates not supporting 16 KB blocked from 1 Feb 2027 for targetSdk 35+"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "local tools",
+  "notable_unique": "Only official 16 KB alignment checker; no hosted/browser version found",
+  "verification": "verified via fetch Dec 2026",
+  "verified": true,
+  "category": "mobile"
+ },
+ {
+  "name": "ImmuniWeb Mobile App Scanner",
+  "url": "https://www.immuniweb.com/mobile/about/",
+  "summary": "Free online upload scanner for APK/AAB/IPA producing PDF report.",
+  "features": [
+   "OWASP Mobile Top 10 checks",
+   "Behavioral/privacy tests",
+   "SCA summary (details paid)",
+   "External hosts/communications report",
+   "Hybrid apps (Cordova, React, Xamarin)"
+  ],
+  "free_or_oss": "Free community edition w/ limits; paid Neuron",
+  "hosting": "SaaS",
+  "notable_unique": "Free hosted static+dynamic scan with ~10 min turnaround",
+  "verification": "verified via fetch Dec 2026",
+  "verified": true,
+  "category": "mobile"
+ },
+ {
+  "name": "jadx",
+  "url": "https://github.com/skylot/jadx",
+  "summary": "Dex-to-Java decompiler CLI + GUI.",
+  "features": [
+   "APK/AAB/APKS/XAPK input",
+   "Manifest/resource decoding",
+   "Deobfuscation",
+   "Full-text search, find usages",
+   "Smali debugger"
+  ],
+  "free_or_oss": "Open source Apache-2.0",
+  "hosting": "local (desktop/CLI)",
+  "notable_unique": "Handles AAB/XAPK; has web ports but not official",
+  "verification": "verified via fetch Dec 2026",
+  "verified": true,
+  "category": "mobile"
+ },
+ {
+  "name": "Androguard",
+  "url": "https://github.com/androguard/androguard",
+  "summary": "Python toolkit for static APK/DEX analysis and pentest.",
+  "features": [
+   "Permissions/classes/strings",
+   "Dalvik disassembly + CFG",
+   "Decompiler",
+   "Cross-refs, vuln scanners",
+   "ARM64 .so analysis",
+   "MCP server (androguard-mcp)"
+  ],
+  "free_or_oss": "Open source Apache-2.0",
+  "hosting": "local library",
+  "notable_unique": "Ships an MCP server for AI agents",
+  "verification": "verified via fetch Dec 2026",
+  "verified": true,
+  "category": "mobile"
+ },
+ {
+  "name": "Waydroid",
+  "url": "https://github.com/waydroid/waydroid",
+  "summary": "Container-based full Android (LineageOS, Android 13) on Linux.",
+  "features": [
+   "Namespace container, no VM",
+   "Direct hardware access",
+   "Wayland integration"
+  ],
+  "free_or_oss": "Open source GPL-3.0",
+  "hosting": "self-hosted (Linux)",
+  "notable_unique": "Near-native speed emulation without QEMU",
+  "verification": "verified via fetch Dec 2026",
+  "verified": true,
+  "category": "mobile"
+ },
+ {
+  "name": "Guardsquare AppSweep",
+  "url": "https://platform.guardsquare.com/",
+  "summary": "Mobile app security scanner (existence confirmed; product details not retrievable).",
+  "features": [
+   "Android/iOS app protection vendor",
+   "Scan details not verified"
+  ],
+  "free_or_oss": "Reported free scan tier (unverified)",
+  "hosting": "SaaS",
+  "notable_unique": "none confirmed",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted) - only vendor existence confirmed",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Pithus",
+  "url": "https://beta.pithus.org",
+  "summary": "Open-source APK analysis platform (Bazaar) by community.",
+  "features": [
+   "Static APK analysis",
+   "YARA rules",
+   "Tracker detection",
+   "Search over analysed APKs",
+   "Bazaar self-host via Docker"
+  ],
+  "free_or_oss": "Free; open source (AGPL, unverified)",
+  "hosting": "both",
+  "notable_unique": "Public searchable corpus of analysed APKs; robots-blocked fetch",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Apktool",
+  "url": "https://github.com/iBotPeaches/Apktool",
+  "summary": "Decode/rebuild Android resources and smali.",
+  "features": [
+   "Decode resources.arsc, manifest",
+   "Smali disassembly",
+   "Rebuild + sign repack",
+   "Framework install"
+  ],
+  "free_or_oss": "Open source Apache-2.0",
+  "hosting": "local",
+  "notable_unique": "Round-trip rebuild of APKs",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Frida",
+  "url": "https://frida.re",
+  "summary": "Dynamic instrumentation toolkit for Android/iOS processes.",
+  "features": [
+   "JS injection into running apps",
+   "Hook Java/native",
+   "Spawn/attach, USB/remote",
+   "Scriptable Python/Node bindings"
+  ],
+  "free_or_oss": "Open source (wxWindows)",
+  "hosting": "local",
+  "notable_unique": "De-facto dynamic hooking engine",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Objection",
+  "url": "https://github.com/sensepost/objection",
+  "summary": "Frida-based runtime mobile exploration toolkit.",
+  "features": [
+   "SSL pinning bypass",
+   "Keychain/keystore dump",
+   "Filesystem explore",
+   "Root/jailbreak detection bypass"
+  ],
+  "free_or_oss": "Open source GPL-3.0",
+  "hosting": "local",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "drozer",
+  "url": "https://github.com/WithSecureLabs/drozer",
+  "summary": "Android attack-surface assessment framework.",
+  "features": [
+   "Exported component enumeration",
+   "Content provider/intents testing",
+   "Module system"
+  ],
+  "free_or_oss": "Open source BSD",
+  "hosting": "local",
+  "notable_unique": "Intent/IPC-level attack-surface testing",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Quark Engine",
+  "url": "https://github.com/quark-engine/quark-engine",
+  "summary": "Rule-based Android malware scoring.",
+  "features": [
+   "Behavior rules mapped to APIs",
+   "Threat score",
+   "Rule-generation tooling"
+  ],
+  "free_or_oss": "Open source GPL-3.0",
+  "hosting": "local",
+  "notable_unique": "Scores malware by behaviour chains",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "APKiD",
+  "url": "https://github.com/rednaga/APKiD",
+  "summary": "Identifies packers, obfuscators, compilers in APKs.",
+  "features": [
+   "YARA-based detection",
+   "Packer/obfuscator ID",
+   "JSON output"
+  ],
+  "free_or_oss": "Open source GPL-3.0",
+  "hosting": "local",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Redroid",
+  "url": "https://github.com/remote-android/redroid-doc",
+  "summary": "Android in Docker (GPU-capable) for cloud/CI.",
+  "features": [
+   "Docker run, binder on host kernel",
+   "Multiple versions",
+   "ADB/scrcpy access"
+  ],
+  "free_or_oss": "Open source",
+  "hosting": "self-hosted",
+  "notable_unique": "Containerised Android per CI job",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "MobSF-alternative: Oversecured",
+  "url": "https://oversecured.com",
+  "summary": "Android/iOS vulnerability scanner.",
+  "features": [
+   "Static analysis of deep links, intents, WebView",
+   "Enterprise scans"
+  ],
+  "free_or_oss": "Paid; limited free scan (unverified)",
+  "hosting": "SaaS",
+  "notable_unique": "Deep link/intent vuln focus",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "NowSecure",
+  "url": "https://www.nowsecure.com",
+  "summary": "Mobile app security testing (static, dynamic, API) for enterprises.",
+  "features": [
+   "Automated SAST/DAST",
+   "Privacy findings",
+   "CI integration",
+   "Real-device dynamic tests"
+  ],
+  "free_or_oss": "Paid",
+  "hosting": "SaaS",
+  "notable_unique": "Real-device instrumented dynamic analysis",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Zimperium zScan",
+  "url": "https://zimperium.com/maps/zscan/zscan-trial",
+  "summary": "Mobile app scanning for security/privacy/compliance.",
+  "features": [
+   "Static analysis",
+   "Privacy & compliance checks",
+   "Trial scan"
+  ],
+  "free_or_oss": "Trial; paid",
+  "hosting": "SaaS",
+  "notable_unique": "none confirmed",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Data Theorem Mobile Secure",
+  "url": "https://www.datatheorem.com",
+  "summary": "Automated mobile security + privacy scanning.",
+  "features": [
+   "Static+dynamic scan",
+   "Privacy/SDK inventory",
+   "CI hooks"
+  ],
+  "free_or_oss": "Paid",
+  "hosting": "SaaS",
+  "notable_unique": "none confirmed",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Appdome",
+  "url": "https://www.appdome.com",
+  "summary": "No-code mobile app protection and threat detection.",
+  "features": [
+   "Obfuscation, anti-tamper",
+   "Pre-built protections",
+   "CI integration"
+  ],
+  "free_or_oss": "Paid",
+  "hosting": "SaaS",
+  "notable_unique": "No-code protection injection",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Quixxi",
+  "url": "https://www.quixxi.com",
+  "summary": "App security scanning/protection for Android/iOS.",
+  "features": [
+   "Vulnerability scan",
+   "Code protection"
+  ],
+  "free_or_oss": "Free scan tier (unverified)",
+  "hosting": "SaaS",
+  "notable_unique": "none confirmed",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Diawi",
+  "url": "https://www.diawi.com",
+  "summary": "Upload APK/IPA, get install link for testers.",
+  "features": [
+   "Drag/drop upload",
+   "Shareable link/QR",
+   "Password/expiry"
+  ],
+  "free_or_oss": "Free tier w/ limits",
+  "hosting": "SaaS",
+  "notable_unique": "Instant link + QR install",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "TestFlight",
+  "url": "https://developer.apple.com/testflight/",
+  "summary": "Apple's iOS beta distribution.",
+  "features": [
+   "Internal/external testers",
+   "Public links",
+   "Crash feedback"
+  ],
+  "free_or_oss": "Free with developer account",
+  "hosting": "SaaS",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Firebase App Distribution",
+  "url": "https://firebase.google.com/docs/app-distribution",
+  "summary": "Distribute pre-release Android/iOS builds to testers.",
+  "features": [
+   "Tester groups",
+   "fastlane/Gradle upload",
+   "Release notes",
+   "Feedback"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "SaaS",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "TestApp.io",
+  "url": "https://testapp.io",
+  "summary": "Beta app distribution platform.",
+  "features": [
+   "APK/IPA distribution",
+   "Team portals",
+   "CI integration"
+  ],
+  "free_or_oss": "Free tier (unverified)",
+  "hosting": "SaaS",
+  "notable_unique": "none confirmed",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Firebase Crashlytics",
+  "url": "https://firebase.google.com/products/crashlytics",
+  "summary": "Mobile crash reporting.",
+  "features": [
+   "Real-time crash grouping",
+   "Stack traces",
+   "Velocity alerts"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "SaaS",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Sentry (Mobile)",
+  "url": "https://sentry.io",
+  "summary": "Crash/performance monitoring including mobile SDKs.",
+  "features": [
+   "Android/iOS/Flutter/RN SDKs",
+   "Release health",
+   "Session replay for mobile",
+   "Tracing"
+  ],
+  "free_or_oss": "Free tier; source-available self-host",
+  "hosting": "both",
+  "notable_unique": "Self-hostable full crash stack",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Bugsnag",
+  "url": "https://www.bugsnag.com",
+  "summary": "Mobile error monitoring.",
+  "features": [
+   "Stability score",
+   "Breadcrumbs",
+   "Release tracking"
+  ],
+  "free_or_oss": "Free tier",
+  "hosting": "SaaS",
+  "notable_unique": "Stability score per release",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Instabug",
+  "url": "https://www.instabug.com",
+  "summary": "In-app bug reporting and APM.",
+  "features": [
+   "Shake-to-report",
+   "Screen recording repro",
+   "APM"
+  ],
+  "free_or_oss": "Paid; trial",
+  "hosting": "SaaS",
+  "notable_unique": "In-app repro steps capture",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "TestFairy",
+  "url": "https://www.testfairy.com",
+  "summary": "Mobile beta distribution with session video.",
+  "features": [
+   "Video session recording",
+   "Distribution",
+   "Crash logs"
+  ],
+  "free_or_oss": "Paid; trial",
+  "hosting": "SaaS/on-prem",
+  "notable_unique": "On-prem option",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Corellium",
+  "url": "https://www.corellium.com",
+  "summary": "Virtual ARM iOS/Android devices for security research.",
+  "features": [
+   "Virtual iOS devices",
+   "Root access",
+   "Network/file inspection"
+  ],
+  "free_or_oss": "Paid",
+  "hosting": "SaaS/on-prem",
+  "notable_unique": "Virtualised iOS devices",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Detox",
+  "url": "https://github.com/wix/Detox",
+  "summary": "Gray-box E2E testing for React Native.",
+  "features": [
+   "Sync with app idle",
+   "Emulator/simulator runs",
+   "CI friendly"
+  ],
+  "free_or_oss": "Open source MIT",
+  "hosting": "local/CI",
+  "notable_unique": "Gray-box synchronisation",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Flank",
+  "url": "https://github.com/Flank/flank",
+  "summary": "Parallel test runner for Firebase Test Lab.",
+  "features": [
+   "Test sharding",
+   "Flaky retry",
+   "Cost-aware smart sharding"
+  ],
+  "free_or_oss": "Open source",
+  "hosting": "local/CI",
+  "notable_unique": "Smart test sharding",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Android Lint",
+  "url": "https://developer.android.com/studio/write/lint",
+  "summary": "Static checks for Android code and manifests.",
+  "features": [
+   "Target SDK/deprecated API warnings",
+   "Manifest/security checks",
+   "CI via Gradle"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "local",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "bundletool",
+  "url": "https://developer.android.com/tools/bundletool",
+  "summary": "Google CLI to build/inspect AAB and extract device APKs.",
+  "features": [
+   "Validate bundles",
+   "Dump manifest",
+   "Build APK sets"
+  ],
+  "free_or_oss": "Open source Apache-2.0",
+  "hosting": "local",
+  "notable_unique": "Manifest/AAB inspection",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Mitmproxy",
+  "url": "https://mitmproxy.org",
+  "summary": "Interactive TLS-intercepting proxy for traffic inspection.",
+  "features": [
+   "HTTPS intercept",
+   "Scripting",
+   "Web UI"
+  ],
+  "free_or_oss": "Open source MIT",
+  "hosting": "local",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Flashlight (Bam)",
+  "url": "https://github.com/bamlab/flashlight",
+  "summary": "Lighthouse-style performance scoring for Android apps.",
+  "features": [
+   "Performance score",
+   "CPU/RAM/FPS metrics",
+   "Test via Maestro/Appium"
+  ],
+  "free_or_oss": "Open source",
+  "hosting": "local/CI",
+  "notable_unique": "Lighthouse-like score for native apps",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Android Macrobenchmark / Perfetto",
+  "url": "https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview",
+  "summary": "Startup/jank benchmarking and tracing.",
+  "features": [
+   "Startup timing",
+   "Frame jank",
+   "Perfetto traces"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "local",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "Google Play Console pre-launch report",
+  "url": "https://play.google.com/console",
+  "summary": "Automated device testing of uploaded builds.",
+  "features": [
+   "Crawler on real devices",
+   "Screenshots",
+   "Security/accessibility findings"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "SaaS",
+  "notable_unique": "none",
+  "verification": "UNVERIFIED (from memory; fetch quota exhausted)",
+  "verified": false,
+  "category": "mobile"
+ },
+ {
+  "name": "BrowserStack",
+  "url": "https://www.browserstack.com/",
+  "summary": "Cloud testing platform for websites and mobile apps on real browsers and devices.",
+  "features": [
+   "Live manual cross-browser testing",
+   "Automate / App Automate",
+   "WCAG accessibility testing",
+   "Percy visual testing",
+   "Test management and analytics",
+   "20+ AI agents"
+  ],
+  "free_or_oss": "Free trial; open-source program for qualifying projects",
+  "hosting": "saas",
+  "notable_unique": "Claims 3,500+ browsers/real devices and 150+ integrations",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "TestMu AI (formerly LambdaTest)",
+  "url": "https://www.testmuai.com/",
+  "summary": "AI testing platform (formerly LambdaTest) for web/mobile apps and AI agents.",
+  "features": [
+   "KaneAI plain-English tests + Kane CLI",
+   "Real device cloud (50,000+ devices)",
+   "3,000+ browsers",
+   "HyperExecute orchestration (Selenium/Playwright/Cypress/Appium)",
+   "Agent Testing for chat/voice agents"
+  ],
+  "free_or_oss": "Free tier (e.g. 100 automation min); paid from $17/mo annual",
+  "hosting": "saas",
+  "notable_unique": "Sealed .evidence file per run; separate AI agents verify coding-agent output; CLI exit codes for CI gating",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Sauce Labs",
+  "url": "https://saucelabs.com/",
+  "summary": "Cloud test automation platform for web and mobile on real and virtual devices, with agentic AI layer (AURA).",
+  "features": [
+   "3,000+ browser/OS combos",
+   "100,000+ real/virtual mobile devices",
+   "AI test generation from plain-language flows",
+   "AI root-cause analysis",
+   "Parallel CI execution"
+  ],
+  "free_or_oss": "Not stated on page",
+  "hosting": "saas",
+  "notable_unique": "Founders created Selenium and Appium; ISO/IEC 42001 certified",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Percy (BrowserStack)",
+  "url": "https://www.browserstack.com/percy/features",
+  "summary": "BrowserStack's visual testing tool that runs visual tests on every commit and flags UI changes.",
+  "features": [
+   "Cross-browser/platform rendering",
+   "Responsive width diffs",
+   "Snapshot stabilization (freezes animations/dynamic content)",
+   "Parallel build grouping",
+   "Review/approval workflow",
+   "Visual Review Agent"
+  ],
+  "free_or_oss": "Free trial/free sign-up; plans on pricing page",
+  "hosting": "saas",
+  "notable_unique": "Proprietary snapshot stabilization + Visual Review Agent",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Chromatic",
+  "url": "https://www.chromatic.com/",
+  "summary": "Frontend UI testing and review platform from the Storybook maintainers.",
+  "features": [
+   "Visual, accessibility and interaction tests in CI",
+   "Managed Chrome/Firefox/Safari/Edge",
+   "Flake reduction",
+   "Dependency-graph selective testing",
+   "UI Review changesets with required approvals",
+   "MCP/API for AI agents"
+  ],
+  "free_or_oss": "Free signup; tiers on pricing page",
+  "hosting": "saas",
+  "notable_unique": "Made by Storybook maintainers; supplies component context to AI agents",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Applitools",
+  "url": "https://applitools.com/",
+  "summary": "AI-powered end-to-end testing platform built around Visual AI.",
+  "features": [
+   "Visual and functional testing",
+   "Codeless recorder + plain-English authoring",
+   "Self-healing tests",
+   "Root cause analysis",
+   "MCP server and SDKs",
+   "60+ integrations"
+  ],
+  "free_or_oss": "Free trial; no permanent free tier described",
+  "hosting": "both",
+  "notable_unique": "SaaS, dedicated cloud, or on-prem; 'Deterministic Language Model' paired with Visual AI",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Playwright",
+  "url": "https://github.com/microsoft/playwright",
+  "summary": "Open-source framework for web testing/automation driving Chromium, Firefox and WebKit via one API.",
+  "features": [
+   "Test runner with auto-waiting and web-first assertions",
+   "Role/label/test-id locators",
+   "Trace Viewer, screenshots, video",
+   "Device emulation and network interception",
+   "Parallel runs across browsers",
+   "MCP server and CLI for AI agents"
+  ],
+  "free_or_oss": "Open source (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "MCP server uses accessibility snapshots instead of screenshots; bindings for Python/.NET/Java",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Cypress",
+  "url": "https://github.com/cypress-io/cypress",
+  "summary": "JavaScript/TypeScript testing framework for E2E and component tests in a real browser.",
+  "features": [
+   "E2E and component testing",
+   "Time-travel debugging",
+   "`cypress tap` for AI agents",
+   "CI integrations",
+   "Cypress Cloud: replay, accessibility checks, UI Coverage",
+   "Plugin directory"
+  ],
+  "free_or_oss": "Open source (MIT); Cypress Cloud pricing not listed",
+  "hosting": "both",
+  "notable_unique": "Time-travel debugging; UI Coverage in Cloud",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Checkly",
+  "url": "https://www.checklyhq.com/",
+  "summary": "Monitoring platform that tests, monitors and alerts on web apps and APIs.",
+  "features": [
+   "Uptime checks (URL/TCP/DNS/ICMP/gRPC/SSL/heartbeat)",
+   "Playwright browser-flow checks from 20+ regions",
+   "Monitoring as code (TypeScript/Terraform/Pulumi)",
+   "Alerting and status pages",
+   "OpenTelemetry traces + AI root cause (beta)",
+   "MCP server"
+  ],
+  "free_or_oss": "Free signup, no card; tiers on pricing page",
+  "hosting": "saas",
+  "notable_unique": "Monitoring-as-code with Playwright; private locations mentioned",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Testim",
+  "url": "https://www.testim.io/",
+  "summary": "AI-driven automated testing platform for web, Salesforce and mobile (Tricentis).",
+  "features": [
+   "AI test generation from natural language",
+   "Self-healing smart locators",
+   "Record plus optional code",
+   "Parallel cross-browser",
+   "CI/CD integration and TestOps",
+   "Root cause analysis"
+  ],
+  "free_or_oss": "Free account advertised; no prices on page",
+  "hosting": "saas",
+  "notable_unique": "Runs on Testim cloud or your Selenium grid; SeaLights-based impacted-test selection",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "mabl",
+  "url": "https://www.mabl.com/",
+  "summary": "Agentic test automation platform for web, mobile and API testing.",
+  "features": [
+   "Agents write tests from plain-language objectives",
+   "Automatic test maintenance",
+   "Cross-browser plan runs with failure analysis",
+   "Desktop, AI-app, performance testing",
+   "Postman import",
+   "Integrations with GitHub/GitLab/Jira/Slack"
+  ],
+  "free_or_oss": "14-day free trial",
+  "hosting": "saas",
+  "notable_unique": "Positioned as independent verification layer for coding-agent code",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Ghost Inspector",
+  "url": "https://ghostinspector.com/",
+  "summary": "Browser testing and monitoring platform with codeless recorder.",
+  "features": [
+   "Browser-extension test recorder",
+   "Codeless editor with backup selectors/modules",
+   "Schedules down to every minute + CI runs",
+   "Slack/email/PagerDuty alerts with screenshots+video",
+   "Screenshot compare and WCAG checks",
+   "API/CLI and JS steps"
+  ],
+  "free_or_oss": "14-day free trial",
+  "hosting": "saas",
+  "notable_unique": "18 cloud regions; AI agents get own tokens, covered by enterprise audit log; since 2014",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Reflect (SmartBear)",
+  "url": "https://smartbear.com/product/reflect",
+  "summary": "SmartBear's AI-powered no-code E2E test tool for web and mobile.",
+  "features": [
+   "Plain-English steps/GenAI prompts",
+   "Self-maintaining tests",
+   "Web, mobile real-device, API, visual testing",
+   "Email/SMS and 2FA scenarios",
+   "CI/CD and test-management integrations"
+  ],
+  "free_or_oss": "Free trial",
+  "hosting": "saas",
+  "notable_unique": "Tests creatable from Claude Code/Cursor; failed runs give repro steps, video, console/network logs",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Momentic",
+  "url": "https://momentic.ai/",
+  "summary": "AI QA platform that explores apps for bugs and writes/maintains regression tests.",
+  "features": [
+   "Mo agent explores URL/build and files bugs with repro",
+   "Approved flows become YAML tests via PR",
+   "Selector-free plain-English steps",
+   "PR/nightly/CI runs as required check",
+   "Web, iOS and Android"
+  ],
+  "free_or_oss": "Free to start; no tiers on page",
+  "hosting": "saas",
+  "notable_unique": "Finds bugs without a pre-existing suite; vendor-claimed QA Bench lead",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Octomind",
+  "url": "https://octomind.dev/",
+  "summary": "AI platform that generates, runs and maintains E2E tests for web apps.",
+  "features": [
+   "AI agent test generation / record / MCP",
+   "Built-in runner",
+   "Failure-cause analysis with approve-before-apply fixes",
+   "Tests private apps behind firewalls",
+   "SOC 2, no training on your data"
+  ],
+  "free_or_oss": "Pricing not listed; demo to start",
+  "hosting": "saas",
+  "notable_unique": "Output is standard Playwright code, no lock-in; uses no source code access",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Shortest",
+  "url": "https://github.com/antiwork/shortest",
+  "summary": "AI-powered natural-language E2E testing framework built on Playwright.",
+  "features": [
+   "Plain-English tests run via Anthropic Claude API",
+   "Test chaining and reusable flows",
+   "Natural-language API tests",
+   "GitHub login with 2FA",
+   "Mailosaur email validation",
+   "Headless CI mode"
+  ],
+  "free_or_oss": "Open source (MIT)",
+  "hosting": "self-hosted",
+  "notable_unique": "Tests are English descriptions; needs your own LLM API key",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Stagehand",
+  "url": "https://github.com/browserbase/stagehand",
+  "summary": "Open-source SDK (TS/Python/Go) for AI-controlled browser automation.",
+  "features": [
+   "Playwright-style API plus act/observe/extract",
+   "Self-healing on layout change",
+   "Accessibility-tree context for token efficiency",
+   "Schema-validated extraction",
+   "Deep locators for iframes/closed shadow DOM",
+   "OTel traces"
+  ],
+  "free_or_oss": "Open source (MIT); Browserbase cloud optional",
+  "hosting": "both",
+  "notable_unique": "observe returns real selectors so credentials need not pass through the model",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Browser Use",
+  "url": "https://github.com/browser-use/browser-use",
+  "summary": "Open-source Python library and cloud for letting an AI model control a real browser.",
+  "features": [
+   "Model writes Python in a persistent REPL over CDP",
+   "Any LLM (OpenAI/Anthropic/Google/Ollama)",
+   "Local or cloud browsers with stealth/proxies/CAPTCHA",
+   "Secrets, domain allow/block lists",
+   "Library, CLI, MCP server"
+  ],
+  "free_or_oss": "Open source (MIT); cloud paid",
+  "hosting": "both",
+  "notable_unique": "Agent is just model + REPL + CDP",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Skyvern",
+  "url": "https://github.com/Skyvern-AI/skyvern",
+  "summary": "Open-source LLM + computer-vision browser workflow automation with no-code builder.",
+  "features": [
+   "act/extract/validate/prompt page commands",
+   "Workflows with loops, parsing, HTTP, code blocks",
+   "Vision-based navigation, no fixed XPaths",
+   "TOTP 2FA, Bitwarden",
+   "MCP, Zapier/Make/n8n",
+   "Live browser view"
+  ],
+  "free_or_oss": "Open source (AGPL-3.0); anti-bot only in cloud",
+  "hosting": "both",
+  "notable_unique": "Can drive your local Chrome via tunnel",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Argos CI",
+  "url": "https://github.com/argos-ci/argos",
+  "summary": "Open-source visual testing platform for teams and AI agents.",
+  "features": [
+   "Visual regression/screenshot testing",
+   "Playwright/Cypress/Puppeteer/WebdriverIO/Vitest/Storybook integrations",
+   "GitHub app review workflow",
+   "Positioned as Percy alternative"
+  ],
+  "free_or_oss": "Open source (MIT); hosted service exists",
+  "hosting": "both",
+  "notable_unique": "'Review the product, not just the code'; features inferred from repo topics/files",
+  "verification": "search snippet only",
+  "verified": false,
+  "category": "web_qa"
+ },
+ {
+  "name": "Lost Pixel",
+  "url": "https://github.com/lost-pixel/lost-pixel",
+  "summary": "Open-source visual regression testing for Storybook, Ladle, Histoire and app pages.",
+  "features": [
+   "Storybook/Ladle/Histoire/page tests",
+   "Custom Cypress/Playwright screenshots",
+   "Breakpoint/viewport testing",
+   "Thresholds, retries, masking",
+   "GitHub Action"
+  ],
+  "free_or_oss": "Open source (MIT)",
+  "hosting": "both",
+  "notable_unique": "Repo archived Apr 2026; team joining Figma and sunsetting product",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Happo",
+  "url": "https://happo.io/",
+  "summary": "Visual and accessibility regression testing showing what each PR changes across browsers.",
+  "features": [
+   "Chrome/Firefox/Safari/Edge screenshots, dark mode, viewports",
+   "Storybook/Playwright/Cypress/Vitest + native iOS/Android",
+   "Accessibility checks that block only new violations",
+   "Animation frame testing",
+   "MCP server"
+  ],
+  "free_or_oss": "14-day trial then 5,000 snapshots/mo free; $4/1,000 after",
+  "hosting": "saas",
+  "notable_unique": "Only-new-a11y-violations gating; bootstrapped",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "BackstopJS",
+  "url": "https://github.com/garris/BackstopJS",
+  "summary": "Open-source visual regression tool comparing screenshots against approved references.",
+  "features": [
+   "Reference vs test diff reports",
+   "Puppeteer or Playwright rendering",
+   "Click/hover/key/cookie scripts",
+   "Docker for consistent rendering",
+   "CLI/JUnit/browser reports"
+  ],
+  "free_or_oss": "Open source (MIT)",
+  "hosting": "self-hosted",
+  "notable_unique": "README says project needs a new maintainer",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Meticulous",
+  "url": "https://www.meticulous.ai/",
+  "summary": "Auto-generates and maintains visual frontend browser tests from recorded sessions.",
+  "features": [
+   "Session recording via script tag or agent sessions",
+   "Branch-coverage-tracking test suite",
+   "PR comments summarizing impact",
+   "Auto add/remove tests",
+   "Parallel cluster runs"
+  ],
+  "free_or_oss": "Not stated; Book a Demo",
+  "hosting": "saas",
+  "notable_unique": "Zero-maintenance generated tests; claims deterministic Chromium-level scheduling",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Blisk",
+  "url": "https://blisk.io/",
+  "summary": "Desktop browser for developers/testers running many device profiles side by side.",
+  "features": [
+   "~100 device profiles",
+   "URL and scroll sync",
+   "Auto-refresh on file save",
+   "JS error and failed-resource notifier",
+   "Annotated screenshots/recording",
+   "Network and dark mode simulation"
+  ],
+  "free_or_oss": "Free trial; prices on separate page",
+  "hosting": "desktop",
+  "notable_unique": "Synced multi-device view with per-device error flagging",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Sizzy",
+  "url": "https://sizzy.co/",
+  "summary": "Chromium-based desktop browser with responsive device previews, debugging and coding agents.",
+  "features": [
+   "Project workspaces",
+   "Synced devices (scroll/click/type)",
+   "Isolated sessions per device",
+   "Unified console and DevTools",
+   "Screenshots, video, GIF",
+   "Terminals and Claude Code/Codex agents"
+  ],
+  "free_or_oss": "Paid: $15/mo, $12/mo annual, $499 lifetime; 7-day trial",
+  "hosting": "desktop",
+  "notable_unique": "Per-device isolated sessions (admin/customer/guest at once)",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Responsively App",
+  "url": "https://github.com/responsively-org/responsively-app",
+  "summary": "Free open-source Electron browser showing a site across many device sizes at once.",
+  "features": [
+   "Mirrored interactions",
+   "Customizable layout",
+   "Cross-device inspector",
+   "30+ device profiles",
+   "One-click multi-device screenshots",
+   "Hot reload"
+  ],
+  "free_or_oss": "Open source (AGPL-3.0), free",
+  "hosting": "desktop",
+  "notable_unique": "Built-in MCP server for AI agents to switch devices and screenshot",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Uptime Kuma",
+  "url": "https://github.com/louislam/uptime-kuma",
+  "summary": "Self-hosted uptime monitoring tool.",
+  "features": [
+   "HTTP/keyword/JSON/TCP/WebSocket/ping/DNS/push/Docker monitors",
+   "90+ notification services",
+   "Multiple status pages with custom domains",
+   "Ping charts, cert info, proxy, 2FA",
+   "20-second intervals"
+  ],
+  "free_or_oss": "Open source (MIT)",
+  "hosting": "self-hosted",
+  "notable_unique": "WebSocket SPA instead of REST API; ~95k stars",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Gatus",
+  "url": "https://github.com/TwiN/gatus",
+  "summary": "Open-source developer-oriented status page that monitors services and alerts on failure.",
+  "features": [
+   "Health monitoring/uptime checks",
+   "Alerting incl. Slack",
+   "Incident support",
+   "Status dashboard",
+   "Metrics integration"
+  ],
+  "free_or_oss": "Open source (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Written in Go; features inferred from repo description/topics",
+  "verification": "search snippet only",
+  "verified": false,
+  "category": "web_qa"
+ },
+ {
+  "name": "Upptime",
+  "url": "https://github.com/upptime/upptime",
+  "summary": "Open-source uptime monitor and status page running on GitHub Actions/Issues/Pages.",
+  "features": [
+   "Scheduled checks every 5 min via Actions",
+   "Response times committed to git",
+   "Downtime auto-opens GitHub issue",
+   "Slack notifications",
+   "Svelte status page on GitHub Pages",
+   "Single config file"
+  ],
+  "free_or_oss": "Open source (MIT)",
+  "hosting": "self-hosted",
+  "notable_unique": "No server needed; git-native audit trail",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Healthchecks.io",
+  "url": "https://healthchecks.io/",
+  "summary": "Monitoring service that alerts when cron jobs or scheduled tasks fail to check in.",
+  "features": [
+   "Unique ping URL per job",
+   "Period/grace or cron expression",
+   "Dashboard with Up/Late/Down states",
+   "Email/webhook/Slack/PagerDuty/Telegram/SMS",
+   "Status badges"
+  ],
+  "free_or_oss": "Free for up to 20 checks",
+  "hosting": "saas",
+  "notable_unique": "Dead-man's-switch model (alerts on missing pings); self-host not confirmed on page",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Jam",
+  "url": "https://jam.dev/",
+  "summary": "Screen recorder for software teams capturing bugs with technical context.",
+  "features": [
+   "Chrome extension/Mac/iOS capture",
+   "AI-generated title, summary, repro steps",
+   "Auto-attached logs, network, events, device info",
+   "Routes to Linear/Jira/Slack",
+   "Recording Links for customers",
+   "Auto-blur of sensitive elements"
+  ],
+  "free_or_oss": "Free to start; plans on pricing page",
+  "hosting": "saas",
+  "notable_unique": "Jam MCP/CLI for coding agents; SOC 2 Type II",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Userback",
+  "url": "https://userback.io/",
+  "summary": "User feedback platform with widget for annotated screenshots, video and console logs.",
+  "features": [
+   "Feedback widget (screenshot/video/console logs)",
+   "Session replay",
+   "Surveys and NPS",
+   "Public feature portal with voting",
+   "2-way Jira/ClickUp/Slack integrations"
+  ],
+  "free_or_oss": "Free Forever plan",
+  "hosting": "saas",
+  "notable_unique": "MCP integration giving AI tools feedback context",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Marker.io",
+  "url": "https://marker.io/",
+  "summary": "Website feedback tool with built-in website monitoring.",
+  "features": [
+   "Issue reports with screenshot/browser/OS/console logs, no client account",
+   "Monitoring for accessibility, broken links, content quality",
+   "Sends to Jira/Linear/ClickUp/GitHub/Trello",
+   "Privacy masking"
+  ],
+  "free_or_oss": "15-day trial; from $39/mo; first 10 monitored pages free",
+  "hosting": "saas",
+  "notable_unique": "Bundles feedback widget with scheduled a11y/broken-link/content scans; EU data centers; MCP",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "BugHerd",
+  "url": "https://bugherd.com/",
+  "summary": "Visual website feedback and bug-tracking tool for commenting on live/staging sites.",
+  "features": [
+   "Pinned point-and-click comments with auto tech details",
+   "Highlight-text edit suggestions",
+   "Kanban board",
+   "Send to Asana/Jira/Trello",
+   "No client login",
+   "Session replay and console logs"
+  ],
+  "free_or_oss": "7-day trial; from $42/mo",
+  "hosting": "saas",
+  "notable_unique": "Browser extension or JS snippet; MCP; beta Prototypes feedback",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Kiwi TCMS",
+  "url": "https://github.com/kiwitcms/Kiwi",
+  "summary": "Open-source test management system for manual and automated testing.",
+  "features": [
+   "Bug tracker integration",
+   "Search",
+   "Access control",
+   "Automation framework plugins",
+   "Visual reports",
+   "API layer"
+  ],
+  "free_or_oss": "Open source (GPL-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Forked from Red Hat's Nitrate; 2M+ Docker pulls",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Qase",
+  "url": "https://qase.io/",
+  "summary": "Test management platform unifying manual runs, automated tests and CI results.",
+  "features": [
+   "Test cases, runs, traceability",
+   "Reporters for Playwright/Cypress/pytest + CLI",
+   "Dashboards and readiness view",
+   "MCP server, API, CLI",
+   "Jira/GitHub/GitLab/Azure DevOps integrations",
+   "SAML SSO, SCIM, audit logs"
+  ],
+  "free_or_oss": "Free plan up to 4 users",
+  "hosting": "saas",
+  "notable_unique": "Hosted/self-run MCP and QA skills for coding agents; TestRail import wizard",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Selenium",
+  "url": "https://github.com/SeleniumHQ/selenium",
+  "summary": "Open-source browser automation framework implementing W3C WebDriver.",
+  "features": [
+   "Bindings for C#/Java/JS/Python/Ruby/Rust",
+   "Selenium Manager",
+   "Selenium Grid",
+   "W3C WebDriver"
+  ],
+  "free_or_oss": "Open source (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Includes Grid for self-hosted distributed execution",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Lighthouse CI",
+  "url": "https://github.com/GoogleChrome/lighthouse-ci",
+  "summary": "Suite for continuously running, saving and asserting on Lighthouse results.",
+  "features": [
+   "Lighthouse report on every PR",
+   "Regression gates for a11y/SEO/performance",
+   "Score tracking over time",
+   "Performance budgets",
+   "Multiple runs to reduce variance",
+   "Compare two versions"
+  ],
+  "free_or_oss": "Open source (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "CI gate on Lighthouse categories (closest overlap with multi-category audit)",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Better Stack Uptime",
+  "url": "https://betterstack.com/uptime",
+  "summary": "Uptime monitoring that watches sites and APIs and alerts on downtime.",
+  "features": [
+   "30-second checks with failure screenshots",
+   "Many monitor types (HTTP/ping/SSL/DNS/cron)",
+   "Playwright transaction monitoring",
+   "Traceroute/MTR diagnostics",
+   "Incident management with escalation",
+   "Status pages"
+  ],
+  "free_or_oss": "Free plan: 10 monitors, 10 heartbeats, status page",
+  "hosting": "saas",
+  "notable_unique": "Unlimited voice-call alerts; MCP/API/CLI",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "web_qa"
+ },
+ {
+  "name": "Screaming Frog SEO Spider",
+  "url": "https://www.screamingfrog.co.uk/seo-spider/",
+  "summary": "Desktop website crawler for Windows/Mac/Ubuntu that reports onsite SEO issues.",
+  "features": [
+   "Crawls links, images, CSS, scripts",
+   "Filters for redirects, meta refreshes, duplicates",
+   "Excel export of titles, descriptions, headings",
+   "Live filtering while crawl runs",
+   "Obeys robots.txt"
+  ],
+  "free_or_oss": "Free Lite (500 URLs/crawl); paid £99/yr",
+  "hosting": "desktop",
+  "notable_unique": "Custom source code search (paid)",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Sitebulb",
+  "url": "https://sitebulb.com/",
+  "summary": "Technical SEO crawler offered as desktop software and cloud app.",
+  "features": [
+   "300+ prioritized issue checks",
+   "Client-friendly explanations per issue",
+   "JavaScript crawling on desktop",
+   "Visualizations and PDF reports",
+   "GSC/GA4/Sheets integrations"
+  ],
+  "free_or_oss": "14-day trial; paid",
+  "hosting": "both",
+  "notable_unique": "MCP integration bringing crawl data into Claude/ChatGPT; audit comparison",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Ahrefs Site Audit",
+  "url": "https://ahrefs.com/site-audit",
+  "summary": "Site crawler with 180+ checks that scores SEO health and AI discoverability.",
+  "features": [
+   "180+ issue checks",
+   "SEO Health Score and AI Discoverability Score",
+   "AI bot access checks for search and training bots",
+   "Detects content only visible after JavaScript",
+   "CSV/ZIP export, internal link suggestions"
+  ],
+  "free_or_oss": "Included in Ahrefs Free (5K pages/month); paid plans",
+  "hosting": "saas",
+  "notable_unique": "AI-bot access + JS-only content detection; publish SEO fixes live via Patches",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Semrush Site Audit",
+  "url": "https://www.semrush.com/features/site-audit/",
+  "summary": "Technical SEO audit that also lists pages blocking AI crawlers.",
+  "features": [
+   "Site health score over time",
+   "Severity-ranked issues",
+   "Thematic reports",
+   "AI crawler checks (pages blocking ChatGPT/Google AI)",
+   "White-label reports, scheduled refresh, alerts"
+  ],
+  "free_or_oss": "7-day trial; paid",
+  "hosting": "saas",
+  "notable_unique": "Lists pages that block AI bots",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Seobility",
+  "url": "https://www.seobility.net/en/",
+  "summary": "All-in-one SEO platform with website audit, rank tracking and AI visibility tracking.",
+  "features": [
+   "Website audit (broken links, duplicates, slow pages)",
+   "Ranking monitoring incl. AI Overviews",
+   "AI Visibility Tracking (beta) for ChatGPT/Gemini/Google AI",
+   "Backlink monitoring",
+   "White-label PDF reports"
+  ],
+  "free_or_oss": "14-day trial; free no-signup SEO tools; paid",
+  "hosting": "saas",
+  "notable_unique": "Seobility MCP for AI assistants; uptime monitoring",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Sitechecker",
+  "url": "https://sitechecker.pro/",
+  "summary": "SEO and AI visibility platform for agencies with audit, rank and AI tracking.",
+  "features": [
+   "Technical site audit ranked by impact",
+   "Daily Google rank tracker",
+   "AI Visibility Tracker (ChatGPT, Perplexity, AI Overviews)",
+   "Content change monitoring with old/new versions",
+   "White-label reports"
+  ],
+  "free_or_oss": "Free instant homepage audit + Chrome extension; paid",
+  "hosting": "saas",
+  "notable_unique": "Site changes annotated on GSC/GA4 charts; single alert feed incl. AI visibility",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Lumar",
+  "url": "https://www.lumar.io/",
+  "summary": "Enterprise website optimization platform covering technical SEO, GEO, speed and accessibility.",
+  "features": [
+   "Crawler with 250+ built-in reports",
+   "Monitor with custom alerts",
+   "Protect: automated QA before release",
+   "AI brand mention/sentiment tracking",
+   "AI dev-ticket writer"
+  ],
+  "free_or_oss": "Paid enterprise; free AI visibility scan",
+  "hosting": "saas",
+  "notable_unique": "CI/CD gate that halts builds when metrics drop below thresholds",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "JetOctopus",
+  "url": "https://jetoctopus.com/",
+  "summary": "Cloud technical SEO platform combining crawler, log analysis, GSC and GA4.",
+  "features": [
+   "Log Analyzer of bot crawling",
+   "JavaScript crawler showing rendered content",
+   "16+ months GSC data",
+   "AI bot activity (GPTBot, ClaudeBot) tracking",
+   "Alerts and MCP access"
+  ],
+  "free_or_oss": "Free JS SEO checker and robots.txt tester; paid platform",
+  "hosting": "saas",
+  "notable_unique": "Tracks Googlebot and AI crawlers via logs; rendered-vs-raw view",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Netpeak Spider",
+  "url": "https://netpeaksoftware.com/spider",
+  "summary": "Desktop SEO crawler auditing 100+ issues with JS rendering.",
+  "features": [
+   "100+ issues sorted by severity",
+   "Chromium-based JS rendering",
+   "Data filters and segmentation",
+   "Live dashboard",
+   "Sitemap generation and validation"
+  ],
+  "free_or_oss": "3-day trial; from $20/month",
+  "hosting": "desktop",
+  "notable_unique": "Internal PageRank calculator; built-in scraper with XPath/CSS/Regex",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Google Rich Results Test",
+  "url": "https://search.google.com/test/rich-results",
+  "summary": "Google tool that checks whether a page's structured data can produce rich results.",
+  "features": [
+   "Test by public URL",
+   "Test pasted code",
+   "Smartphone or desktop Googlebot choice",
+   "View input code",
+   "Structured Data Gallery link"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "saas",
+  "notable_unique": "Official Google verdict on rich-result eligibility",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Schema Markup Validator",
+  "url": "https://validator.schema.org/",
+  "summary": "Schema.org project validator for structured data markup.",
+  "features": [
+   "Validates Schema.org vocabulary markup",
+   "Run new test flow",
+   "Interface in ~45 languages",
+   "Links to schema docs"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "saas",
+  "notable_unique": "Vocabulary-wide validation not limited to Google rich results",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Unlighthouse",
+  "url": "https://unlighthouse.dev/",
+  "summary": "Open-source tool that runs Lighthouse-style audits across every route of a site.",
+  "features": [
+   "Rust static checks plus full Lighthouse via --auditor local",
+   "CrUX field vs lab comparison",
+   "Mobile and desktop in one run",
+   "SQLite scan history with --compare diffs",
+   "MCP server with 26 audit tools"
+  ],
+  "free_or_oss": "MIT open source",
+  "hosting": "self-hosted",
+  "notable_unique": "CI score budgets exit code 1; agentic-browsing checks; static HTML dashboard export",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "SiteOne Crawler",
+  "url": "https://github.com/janreges/siteone-crawler",
+  "summary": "Rust CLI crawler auditing SEO, security, accessibility and performance.",
+  "features": [
+   "Per-URL status, timing, size, headers",
+   "Analyzers for 404s, redirects, SEO, security",
+   "HTML/JSON/text reports with 0-10 scores",
+   "--ci quality gate exit code 10",
+   "Opt-in Chromium rendering and screenshots"
+  ],
+  "free_or_oss": "MIT open source",
+  "hosting": "self-hosted",
+  "notable_unique": "Optional AI assistant generates llms.txt; Markdown site export; offline clones",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "PageSpeed Insights",
+  "url": "https://developers.google.com/speed/docs/insights/v5/about",
+  "summary": "Google service reporting page experience on mobile and desktop with lab and field data.",
+  "features": [
+   "CrUX field data over 28 days",
+   "Lighthouse lab scores (Perf/A11y/Best Practices/SEO)",
+   "Core Web Vitals pass/fail",
+   "Good/Needs Improvement/Poor ratings",
+   "API v5"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "saas",
+  "notable_unique": "Combines real-user CrUX and Lighthouse lab data in one report",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Profound",
+  "url": "https://www.tryprofound.com/",
+  "summary": "AI marketing platform tracking and acting on brand presence in AI answers.",
+  "features": [
+   "AI Marketer agent drafts work for approval",
+   "Prompt Volumes with intent data",
+   "Answer Engine Insights and citation tracking",
+   "Context Manager for brand context",
+   "Agent Analytics and FactCheck"
+  ],
+  "free_or_oss": "Paid; demo (no prices on page)",
+  "hosting": "saas",
+  "notable_unique": "FactCheck traces inaccurate AI claims to source publishers and drafts corrections",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "OtterlyAI",
+  "url": "https://otterly.ai/",
+  "summary": "AI search monitoring platform for brand mentions and citations.",
+  "features": [
+   "AI search analytics across engines",
+   "Prompt research",
+   "Brand profiling",
+   "Content audit with crawlability checks",
+   "MCP server and public API"
+  ],
+  "free_or_oss": "7-day free trial; from $29/month",
+  "hosting": "saas",
+  "notable_unique": "Tracks 11 engines incl. Naver, DeepSeek; Agent Analytics; ChatGPT Ads tracking",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Peec AI",
+  "url": "https://peec.ai/",
+  "summary": "AI search analytics platform showing how assistants describe and recommend brands.",
+  "features": [
+   "Visibility, sentiment, position, share of voice",
+   "Brand perception and false-claim detection",
+   "Agent analytics: pages AI bots can't read",
+   "Prompt research with volume/intent",
+   "Prioritized actions with owners"
+  ],
+  "free_or_oss": "Free trial; paid",
+  "hosting": "saas",
+  "notable_unique": "Shows which pages AI bots cannot read; tracks to city level",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Scrunch",
+  "url": "https://scrunch.com/",
+  "summary": "AI customer experience platform tracking brand in AI answers and optimizing sites for AI.",
+  "features": [
+   "Prompt monitoring and share of voice",
+   "Citation tracking",
+   "Site audits for access, rendering, content quality",
+   "Trend/topic tracking",
+   "Citation optimization"
+  ],
+  "free_or_oss": "7-day trial; Core $250/mo",
+  "hosting": "saas",
+  "notable_unique": "Agent Experience Platform serves clean server-rendered HTML to AI bots at CDN edge",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "AthenaHQ",
+  "url": "https://www.athenahq.ai/",
+  "summary": "AEO/GEO platform tracking brand appearance in AI answers (now part of Bloomreach).",
+  "features": [
+   "Tracking across 11+ LLMs",
+   "Citation source analysis and content recommendations",
+   "Competitor share of voice",
+   "AI PR monitoring with sentiment alerts",
+   "Executive ROI dashboards"
+  ],
+  "free_or_oss": "Free Essential tier; Starter $295/mo",
+  "hosting": "saas",
+  "notable_unique": "Ask Athena agentic copilot over own visibility data",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Ahrefs Brand Radar",
+  "url": "https://ahrefs.com/brand-radar",
+  "summary": "Tool tracking brand mentions and citations in AI Overviews, AI Mode, ChatGPT, Gemini, Perplexity.",
+  "features": [
+   "Custom Prompts tracking",
+   "AI Visibility benchmarking",
+   "AI Analytics with Bot Analytics of AI crawlers",
+   "AI Sources (YouTube, Reddit, etc.)",
+   "Custom dashboards and alerts"
+  ],
+  "free_or_oss": "Paid from $50/mo; free checker preview and Bot Analytics (beta)",
+  "hosting": "saas",
+  "notable_unique": "625M+ prompt index tied to keyword demand; shows which AI crawlers visit pages",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "HubSpot AI Search Grader (AEO Grader)",
+  "url": "https://www.hubspot.com/aeo-grader",
+  "summary": "Free one-time grader of how ChatGPT, Perplexity and Gemini describe a brand.",
+  "features": [
+   "Inputs: company, location, product, industry",
+   "100-point composite score",
+   "Sentiment, presence quality, recognition, share of voice, competition",
+   "Written interpretation",
+   "Competitor analysis"
+  ],
+  "free_or_oss": "Free; HubSpot AEO $50/mo for tracking",
+  "hosting": "saas",
+  "notable_unique": "Brand-perception score from model training data, not a site crawl",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Cloudflare AI Crawl Control",
+  "url": "https://developers.cloudflare.com/ai-crawl-control/",
+  "summary": "Cloudflare product (formerly AI Audit) for monitoring and managing AI crawler access.",
+  "features": [
+   "Dashboard of AI services accessing content",
+   "Allow/block policy per crawler",
+   "robots.txt compliance monitoring and enforcement",
+   "Pay Per Crawl (private beta)",
+   "GraphQL API"
+  ],
+  "free_or_oss": "Available on all plans",
+  "hosting": "saas",
+  "notable_unique": "Enforces robots.txt at the edge and shows which crawlers comply; pay-per-crawl",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Firecrawl llms.txt Generator",
+  "url": "https://github.com/firecrawl/llmstxt-generator",
+  "summary": "Open-source generator producing llms.txt and llms-full.txt for a website.",
+  "features": [
+   "Crawls site via Firecrawl",
+   "Standard and full versions",
+   "Web UI and API",
+   "Self-hostable",
+   "LLM-processed summaries"
+  ],
+  "free_or_oss": "Open source (license not shown); API deprecated after Jun 30 2025 in favor of create-llmstxt-py",
+  "hosting": "both",
+  "notable_unique": "Generates llms-full.txt; repo flagged deprecated",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Semrush AI Visibility Toolkit",
+  "url": "https://www.semrush.com/ai-seo/overview/",
+  "summary": "Semrush toolkit for tracking brand appearance in AI search and chatbots.",
+  "features": [
+   "Visibility overview",
+   "Competitor and prompt research",
+   "Brand performance and perception",
+   "Narrative drivers and questions",
+   "Site audit and prompt tracking"
+  ],
+  "free_or_oss": "Paid; no pricing on page",
+  "hosting": "saas",
+  "notable_unique": "Links AI visibility analysis directly to Site Audit",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Rankscale",
+  "url": "https://www.rankscale.ai/",
+  "summary": "Web platform tracking brand visibility across 17+ AI search engines.",
+  "features": [
+   "AI rank tracker and share of voice",
+   "Citation and source analysis",
+   "Sentiment analysis",
+   "Query fanout",
+   "Page audits scoring AI readiness"
+  ],
+  "free_or_oss": "Paid from $99/mo",
+  "hosting": "saas",
+  "notable_unique": "Query fanout view and AI-readiness page audit",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Yoast llms.txt",
+  "url": "https://yoast.com/features/llms-txt/",
+  "summary": "WordPress Yoast feature that auto-generates an llms.txt file.",
+  "features": [
+   "One-click generation",
+   "Preview before publishing",
+   "Auto refresh",
+   "Manual content selection or custom version",
+   "Links to .md versions"
+  ],
+  "free_or_oss": "Free in Yoast",
+  "hosting": "self-hosted",
+  "notable_unique": "Built into a mainstream WordPress SEO plugin at no cost",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Known Agents (Dark Visitors)",
+  "url": "https://knownagents.com/",
+  "summary": "Platform for tracking, controlling and optimizing for AI agents and bots.",
+  "features": [
+   "Real-time agent analytics",
+   "AI chat referral tracking",
+   "Automatic robots.txt generation",
+   "Bad bot blocking",
+   "Agent readiness checks"
+  ],
+  "free_or_oss": "Free tier (1 project, 100K events); paid from $29/mo",
+  "hosting": "saas",
+  "notable_unique": "Auto-updating robots.txt; free AI bot robots.txt checker; agent readiness",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Botify",
+  "url": "https://www.botify.com/",
+  "summary": "Enterprise AI search optimization platform with crawling and bot management.",
+  "features": [
+   "Speedworkers serving AI agents under 300ms",
+   "AgenticCatalog for product feeds",
+   "1000+ metric visibility analytics",
+   "AI content testing",
+   "Internal linking automation"
+  ],
+  "free_or_oss": "Paid; demo only",
+  "hosting": "saas",
+  "notable_unique": "AI agent and bot management layer",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Oncrawl",
+  "url": "https://www.oncrawl.com/",
+  "summary": "SEO and AI search platform combining crawl, logs, GSC and analytics.",
+  "features": [
+   "Crawler for large sites",
+   "Log Analyzer incl. GPTBot/ClaudeBot",
+   "Prebuilt Lenses incl. AI Search",
+   "AI Assistant",
+   "Agents Hub"
+  ],
+  "free_or_oss": "Paid; demo only",
+  "hosting": "saas",
+  "notable_unique": "AI Search Lens built on server-log AI bot activity; Prism runs prompts on every page",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Mintlify llms.txt",
+  "url": "https://www.mintlify.com/docs/ai/llmstxt",
+  "summary": "Mintlify docs platform auto-hosting llms.txt and llms-full.txt.",
+  "features": [
+   "Auto llms.txt at root and /.well-known/",
+   "llms-full.txt with all pages",
+   "noindex/hidden pages excluded",
+   "Splits index over 100K chars",
+   "Link and X-Llms-Txt headers"
+  ],
+  "free_or_oss": "Feature of Mintlify (pricing not on page)",
+  "hosting": "saas",
+  "notable_unique": "Advertises llms.txt via HTTP headers; per-agent/human visibility",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Airefs",
+  "url": "https://www.getairefs.com/",
+  "summary": "AI search analytics platform for agencies.",
+  "features": [
+   "Prompt tracking",
+   "Share of voice",
+   "Source tracking",
+   "AI crawler and traffic analytics",
+   "White-label AI Visibility/Readiness reports"
+  ],
+  "free_or_oss": "7-day trial; $49/mo yearly",
+  "hosting": "saas",
+  "notable_unique": "Flat pricing for unlimited clients; imports prompts from Profound/Peec/Ahrefs/Semrush",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Evertune",
+  "url": "https://www.evertune.ai/",
+  "summary": "GEO platform measuring brand AI visibility and running ads in AI chats.",
+  "features": [
+   "Prompt Agent on EverPanel",
+   "Samples each prompt up to 100x across 11 models",
+   "Content strategy and site readiness audit",
+   "Ads Agent for ChatGPT campaigns",
+   "Insights Agent"
+  ],
+  "free_or_oss": "Paid (no prices)",
+  "hosting": "saas",
+  "notable_unique": "Statistical sampling approach; combines GEO with in-chat ads",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Cloudflare Radar AI Insights",
+  "url": "https://radar.cloudflare.com/ai-insights",
+  "summary": "Public dashboard of AI bot and crawler trends across the web.",
+  "features": [
+   "AI bot traffic trends",
+   "Crawl-to-refer ratio",
+   "AI bot transparency",
+   "AI user agents in robots.txt of top 10,000 domains",
+   "Adoption of agent-readiness standards"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "saas",
+  "notable_unique": "Crawl-to-refer ratio and agent-standard adoption benchmarks",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Search Atlas",
+  "url": "https://www.searchatlas.com/",
+  "summary": "AI-powered SEO platform with auto-fixing, site auditor and LLM visibility.",
+  "features": [
+   "OTTO SEO automated fixes",
+   "Site Auditor",
+   "LLM Visibility tracking",
+   "Smart Ads",
+   "Content Genius"
+  ],
+  "free_or_oss": "7-day trial; from $99/mo",
+  "hosting": "saas",
+  "notable_unique": "OTTO applies technical/on-page fixes automatically",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "SE Visible (SE Ranking)",
+  "url": "https://seranking.com/ai-visibility-tracker.html",
+  "summary": "SE Ranking's AI visibility tracker for brands across major AI engines.",
+  "features": [
+   "Visibility score, share of voice, position, sentiment",
+   "Citation analysis with Gap score",
+   "Compare up to 5 competitors",
+   "Branded vs non-branded prompt grouping",
+   "API, MCP and connector integrations"
+  ],
+  "free_or_oss": "Free checker (5/day); paid",
+  "hosting": "saas",
+  "notable_unique": "Records answers from real browser sessions; 42 countries",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Conductor",
+  "url": "https://www.conductor.com/",
+  "summary": "Enterprise AEO and SEO platform.",
+  "features": [
+   "AI and search visibility tracking",
+   "Content creator",
+   "24/7 monitoring incl. AI bot crawling",
+   "AgentStack with MCP and API",
+   "LLM app integrations"
+  ],
+  "free_or_oss": "Paid; free AI Visibility Report",
+  "hosting": "saas",
+  "notable_unique": "Site monitoring of how AI bots crawl",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "seoClarity",
+  "url": "https://www.seoclarity.net/",
+  "summary": "Enterprise SEO and AEO platform.",
+  "features": [
+   "Clarity ArcAI AI visibility tracking",
+   "SEO Crawler and site audits",
+   "AI bot access view",
+   "ClarityAutomate split tests and schema deploys",
+   "Tiered platform plans"
+  ],
+  "free_or_oss": "Paid; no prices on page",
+  "hosting": "saas",
+  "notable_unique": "Deploys schema/page changes without dev via automation",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "AIOSEO llms.txt Generator",
+  "url": "https://aioseo.com/llms-txt/",
+  "summary": "WordPress tool creating llms.txt and llms-full.txt.",
+  "features": [
+   "Auto file creation",
+   "Post type/category selection",
+   "llms.txt and llms-full.txt",
+   "Markdown conversion",
+   "Link limits per type"
+  ],
+  "free_or_oss": "Lite: llms.txt; Pro: llms-full and markdown",
+  "hosting": "self-hosted",
+  "notable_unique": "Granular taxonomy include/exclude for llms.txt",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Knowatoa",
+  "url": "https://www.knowatoa.com/",
+  "summary": "AI visibility tool for agencies.",
+  "features": [
+   "Scheduled prompt tracking with repeated runs",
+   "Competitor and citation gaps",
+   "White-label prospect audit PDF incl. AI-bot blocking check",
+   "Content briefs",
+   "Looker/API/MCP and alerts"
+  ],
+  "free_or_oss": "Free tier (2 audits/mo); paid from $99/mo",
+  "hosting": "saas",
+  "notable_unique": "Prospect audit reports whether site blocks AI bots; no per-client fees",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "Bluefish",
+  "url": "https://bluefishai.com/",
+  "summary": "Agentic marketing platform for enterprise brand presence in AI channels.",
+  "features": [
+   "Daily multi-source sampling",
+   "Source intelligence down to pages/passages",
+   "Ranked optimizations",
+   "Tactic-level measurement",
+   "16+ AI channels, 30+ markets"
+  ],
+  "free_or_oss": "Paid enterprise",
+  "hosting": "saas",
+  "notable_unique": "Traces AI recommendations to specific pages and passages; retailer shopping agents",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "seo_geo"
+ },
+ {
+  "name": "axe-core",
+  "url": "https://github.com/dequelabs/axe-core",
+  "summary": "Open-source accessibility testing engine run inside automated tests of web UIs.",
+  "features": [
+   "WCAG 2.0/2.1/2.2 A/AA/AAA + best-practice rules",
+   "'Incomplete' results flagged for manual review",
+   "Works in existing unit/functional test setups",
+   "Nested iframe support",
+   "Community translations"
+  ],
+  "free_or_oss": "OSS (MPL-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Stated goal of zero false positives; claims ~57% of WCAG issues found automatically",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "WAVE",
+  "url": "https://wave.webaim.org/",
+  "summary": "WebAIM's suite of tools that flags accessibility/WCAG errors and supports human review.",
+  "features": [
+   "Online URL checker",
+   "Browser extensions for password-protected/local/dynamic pages",
+   "Subscription API",
+   "Stand-alone API/engine for intranet and CI",
+   "AIM report with score and manual test results"
+  ],
+  "free_or_oss": "Free web tool/extensions stated as available; API subscription (pricing not on page)",
+  "hosting": "both",
+  "notable_unique": "Stand-alone engine can run in your own infrastructure for secure pages",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Pa11y",
+  "url": "https://github.com/pa11y/pa11y",
+  "summary": "Open-source CLI/Node tool for automated accessibility testing of web pages.",
+  "features": [
+   "HTML_CodeSniffer and/or axe runners",
+   "Pre-test actions (click, fill forms, wait)",
+   "CLI, CSV, TSV, HTML, JSON reporters",
+   "Configurable exit codes/thresholds for CI",
+   "Limit testing to part of a page"
+  ],
+  "free_or_oss": "OSS (LGPL-3.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Scripted actions before testing; combine two rule engines",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Accessibility Insights",
+  "url": "https://accessibilityinsights.io/",
+  "summary": "Microsoft tools for finding and fixing accessibility issues in websites and Windows apps.",
+  "features": [
+   "FastPass quick check (<5 min)",
+   "Visual Helper highlights errors on page",
+   "WCAG 2.1 AA assessment",
+   "Live Inspect for Windows UI Automation",
+   "Color Contrast Analyzer"
+  ],
+  "free_or_oss": "Free to get; open source on GitHub (license not stated on page)",
+  "hosting": "desktop",
+  "notable_unique": "Guided manual assessment plus Windows desktop-app testing",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "WebPageTest",
+  "url": "https://docs.webpagetest.org/",
+  "summary": "Web performance tool giving detailed diagnostics under varied conditions.",
+  "features": [
+   "Real browsers from global locations",
+   "Custom network conditions",
+   "Scripting for multi-step tests",
+   "Request blocking/manipulation, custom headers",
+   "Custom metrics via end-of-test JavaScript"
+  ],
+  "free_or_oss": "Not stated on fetched page",
+  "hosting": "saas",
+  "notable_unique": "Arbitrary JS custom metrics at end of test (license/self-host not verified on page)",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "sitespeed.io",
+  "url": "https://github.com/sitespeedio/sitespeed.io",
+  "summary": "Free open-source tool that loads pages in real browsers and reports performance metrics.",
+  "features": [
+   "Chrome/Firefox/Edge/Safari incl. real Android/iPhone over USB",
+   "Core Web Vitals vs p75 thresholds",
+   "Video, Speed Index, HAR waterfall",
+   "Coach best-practice checklist",
+   "CPU/long-task analysis",
+   "Graphite/InfluxDB to Grafana"
+  ],
+  "free_or_oss": "OSS (MIT)",
+  "hosting": "self-hosted",
+  "notable_unique": "Real iPhone testing over USB; keeps all data local",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "GTmetrix",
+  "url": "https://gtmetrix.com/",
+  "summary": "Speed testing service using the Lighthouse engine to grade pages and suggest fixes.",
+  "features": [
+   "Lighthouse-based Web Vitals reports",
+   "Waterfall, video, filmstrip",
+   "CrUX real-user data",
+   "Scheduled monitoring with email alerts",
+   "Team logins, CSV/PDF export",
+   "MCP for AI coding tools"
+  ],
+  "free_or_oss": "Free sign-up; paid PRO tier (details not on page)",
+  "hosting": "saas",
+  "notable_unique": "33 locations, 55+ simulated mobile/tablet devices; AI assistant integration",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Yellow Lab Tools",
+  "url": "https://github.com/YellowLabTools/YellowLabTools",
+  "summary": "Free open-source web performance and front-end code-quality tester.",
+  "features": [
+   "Performance and front-end quality issue detection",
+   "Metrics turned into scores",
+   "Uses Phantomas",
+   "Online tool, Docker, CLI, Node module, public API"
+  ],
+  "free_or_oss": "OSS (GPL-2.0)",
+  "hosting": "both",
+  "notable_unique": "Combines perf with front-end code quality; self-hostable for localhost/private testing",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "OWASP ZAP",
+  "url": "https://github.com/zaproxy/zaproxy",
+  "summary": "Free open-source web app security scanner for development, testing and manual pentesting.",
+  "features": [
+   "Automated vulnerability scanning",
+   "Manual testing tools for pentesters",
+   "Docker/Snap/Gradle builds",
+   "Python scripting"
+  ],
+  "free_or_oss": "OSS (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Maintained under Checkmarx; both automated and manual workflows",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Nuclei",
+  "url": "https://github.com/projectdiscovery/nuclei",
+  "summary": "Template-driven vulnerability scanner for apps, APIs, network, DNS and cloud.",
+  "features": [
+   "YAML templates",
+   "Fast parallel scanning with request clustering",
+   "TCP/DNS/HTTP/SSL/WHOIS/JavaScript/code protocols",
+   "CI/CD integration",
+   "Jira/Splunk/GitHub/Elastic/GitLab integrations"
+  ],
+  "free_or_oss": "OSS (MIT); paid Pro/Enterprise cloud exists",
+  "hosting": "both",
+  "notable_unique": "Community template repo; write your own checks in YAML",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Nikto",
+  "url": "https://github.com/sullo/nikto",
+  "summary": "Open-source command-line web server scanner for dangerous files, misconfigurations and outdated software.",
+  "features": [
+   "Tuning categories",
+   "IDS evasion options",
+   "csv/json/htm/sql/txt/xml output, DB output",
+   "Response-matcher DSL",
+   "Mutation/enumeration options"
+  ],
+  "free_or_oss": "OSS (GPL-3.0; database files separately licensed)",
+  "hosting": "self-hosted",
+  "notable_unique": "Built-in evasion techniques; Docker images available",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Wapiti",
+  "url": "https://github.com/wapiti-scanner/wapiti",
+  "summary": "Python black-box web vulnerability scanner.",
+  "features": [
+   "SQL/XPath/LDAP/XSS injection, XXE, CRLF, SSRF detection",
+   "HTML/XML/JSON/TXT/CSV/Markdown reports",
+   "Suspend/resume via sqlite session",
+   "Proxy and authentication support",
+   "OpenAPI/Swagger scanning",
+   "Toggle attack modules"
+  ],
+  "free_or_oss": "OSS (GPL-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Fuzzer-style; uses Nikto DB and Wappalyzer fingerprints for CVEs",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "testssl.sh",
+  "url": "https://github.com/testssl/testssl.sh",
+  "summary": "Free command-line tool to check any TLS/SSL service for ciphers, protocols and flaws.",
+  "features": [
+   "Clear good/bad output",
+   "CSV, JSON, HTML output",
+   "No dependencies",
+   "STARTTLS and non-web services",
+   "Docker image"
+  ],
+  "free_or_oss": "OSS (GPL-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Results stay local; works on any port",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Mozilla HTTP Observatory",
+  "url": "https://developer.mozilla.org/en-US/observatory",
+  "summary": "Mozilla tool that scans a site's HTTP headers and security config with fix recommendations.",
+  "features": [
+   "Tests CSP, HSTS and other headers",
+   "Automated in-depth assessment",
+   "Actionable recommendations",
+   "Compare with other sites"
+  ],
+  "free_or_oss": "Pricing not stated on page",
+  "hosting": "saas",
+  "notable_unique": "Launched 2016; claims 47M scans of 6.9M sites",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "SecurityHeaders.com",
+  "url": "https://securityheaders.com/",
+  "summary": "Scans a site and grades its HTTP response security headers.",
+  "features": [
+   "URL scan with follow-redirects option",
+   "A+ to F grades",
+   "Public API with keys",
+   "Recent scans and totals",
+   "Hall of Fame/Shame"
+  ],
+  "free_or_oss": "Public scanner; API terms not on page",
+  "hosting": "saas",
+  "notable_unique": "Snyk-sponsored; author Scott Helme; 418M+ scans",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Qualys SSL Labs Server Test",
+  "url": "https://www.ssllabs.com/ssltest/",
+  "summary": "Free online deep analysis of a public server's SSL/TLS configuration.",
+  "features": [
+   "Certificate and cipher suite analysis",
+   "A+ to F plus T grading",
+   "FIPS/PCI keywords",
+   "Option to hide results from public boards"
+  ],
+  "free_or_oss": "Free online service",
+  "hosting": "saas",
+  "notable_unique": "Public Recent Best/Worst boards unless you opt out",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Blacklight",
+  "url": "https://themarkup.org/blacklight",
+  "summary": "The Markup's website privacy inspector that reports trackers and who receives data.",
+  "features": [
+   "Ad trackers",
+   "Third-party cookies",
+   "Browser-fingerprinting trackers that evade cookie blockers",
+   "Session recording/keystroke capture",
+   "Data sent to Facebook/TikTok/X/Google Analytics"
+  ],
+  "free_or_oss": "Web tool; Blacklight Query CLI is open source",
+  "hosting": "both",
+  "notable_unique": "Choose scan location (Ohio/California/Europe) and device; batch CLI",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Webbkoll",
+  "url": "https://github.com/andersju/webbkoll",
+  "summary": "Online tool that checks how well a website handles privacy.",
+  "features": [
+   "Privacy check of a URL"
+  ],
+  "free_or_oss": "Repo archived (Nov 2022); license not stated on page",
+  "hosting": "self-hosted",
+  "notable_unique": "Archived/read-only; page lists no detailed features",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Cookiebot Cookie Checker",
+  "url": "https://www.cookiebot.com/en/cookie-checker/",
+  "summary": "Free scanner that finds cookies/trackers and emails a compliance report.",
+  "features": [
+   "Scan and emailed report in <2 min",
+   "Classifies by purpose, provider, data type",
+   "Necessary/functional/analytics/performance/advertising categories",
+   "Maps to GDPR/CCPA etc.",
+   "Covers localStorage, IndexedDB, pixels"
+  ],
+  "free_or_oss": "Free scanner; paid CMP separate",
+  "hosting": "saas",
+  "notable_unique": "Claims patented scan that detects cookies set during interaction",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "CookieYes Cookie Checker",
+  "url": "https://www.cookieyes.com/cookie-checker/",
+  "summary": "Free tool that scans a URL and produces a cookie audit by purpose.",
+  "features": [
+   "Lists cookies with ID, domain, duration, purpose",
+   "5 categories",
+   "Matches 100,000+ cookie database",
+   "Detects HTTP, JS, localStorage cookies incl. some set during banner interaction"
+  ],
+  "free_or_oss": "Free; paid CMP separate",
+  "hosting": "saas",
+  "notable_unique": "Open-source CookieSearch cookie dictionary",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Siteimprove Accessibility",
+  "url": "https://www.siteimprove.com/platform/accessibility/",
+  "summary": "AI-agent platform that monitors, prioritizes and fixes accessibility issues across sites, PDFs and documents.",
+  "features": [
+   "Scans public, internal, login-protected pages, PDFs, mobile apps",
+   "CMS remediation agent for WordPress/Drupal",
+   "PDF alt-text generation",
+   "Expert manual testing",
+   "MCP server for dev tools/CI"
+  ],
+  "free_or_oss": "Commercial; demo only, no pricing",
+  "hosting": "saas",
+  "notable_unique": "Fixes underlying code vs overlays (vendor claim); covers PDFs/documents",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "SortSite",
+  "url": "https://www.powermapper.com/products/sortsite/",
+  "summary": "Desktop website testing tool scanning accessibility, links, compatibility, SEO, standards and usability.",
+  "features": [
+   "WCAG and Section 508 checks",
+   "Broken links",
+   "Browser compatibility",
+   "SEO checks",
+   "HTML/CSS validation",
+   "Usability checks"
+  ],
+  "free_or_oss": "Commercial; free trial",
+  "hosting": "both",
+  "notable_unique": "Claims 1,300 rules/page; desktop (Win/macOS) plus OnDemand cloud app",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Stark",
+  "url": "https://www.getstark.co/",
+  "summary": "Accessibility testing and compliance platform from design to live product.",
+  "features": [
+   "Figma/Sketch plugins",
+   "GitHub and browser integrations",
+   "Reports across design, code, live site",
+   "AI fix suggestions",
+   "Compliance Center with audit evidence"
+  ],
+  "free_or_oss": "Free sign-up/trial; pricing on separate page",
+  "hosting": "saas",
+  "notable_unique": "Design-stage accessibility checks in Figma/Sketch",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "IBM Equal Access Accessibility Checker",
+  "url": "https://github.com/IBMa/equal-access",
+  "summary": "Open-source accessibility checker usable from browser or CI.",
+  "features": [
+   "Chrome/Firefox/Edge extension",
+   "npm accessibility-checker for CI (Selenium/Puppeteer/Playwright)",
+   "Cypress wrapper",
+   "Baseline validation",
+   "Local file scanning"
+  ],
+  "free_or_oss": "OSS (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Baseline comparison of results for CI",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Calibre",
+  "url": "https://calibreapp.com/",
+  "summary": "Web performance monitoring combining RUM, CrUX and scheduled lab tests.",
+  "features": [
+   "Real User Monitoring of Core Web Vitals",
+   "CrUX with up to 24 months history, incl. competitors",
+   "Synthetic tests from 17 locations",
+   "Third-party script cost tracking",
+   "PR and deploy reports",
+   "Budgets/alerts via Slack/email/webhook"
+  ],
+  "free_or_oss": "Commercial; 15-day trial, plans from US$75/mo",
+  "hosting": "saas",
+  "notable_unique": "Cookie-free, no-IP RUM; MCP for AI coding agents",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "SpeedCurve",
+  "url": "https://www.speedcurve.com/",
+  "summary": "Performance monitoring combining synthetic and real-user data.",
+  "features": [
+   "Synthetic and RUM",
+   "Performance budgets and alerts",
+   "Core Web Vitals",
+   "CI/CD integration",
+   "Regression monitoring",
+   "Competitive benchmarking"
+  ],
+  "free_or_oss": "Commercial; pricing on separate page",
+  "hosting": "saas",
+  "notable_unique": "INP element diagnostics; expert consulting",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "DebugBear",
+  "url": "https://www.debugbear.com/",
+  "summary": "Monitors page speed and Core Web Vitals via scheduled lab tests and real-user data.",
+  "features": [
+   "Scheduled Lighthouse tests",
+   "RUM",
+   "CrUX data",
+   "INP diagnostics",
+   "Regression alerts and comparisons",
+   "API and webhooks"
+  ],
+  "free_or_oss": "Commercial; free trial",
+  "hosting": "saas",
+  "notable_unique": "Generates prompts for AI coding agents; side-by-side comparison videos",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Website Carbon Calculator",
+  "url": "https://www.websitecarbon.com/",
+  "summary": "Free tool estimating the carbon footprint of a web page.",
+  "features": [
+   "CO2 per page view estimate",
+   "Comparison to ~0.36g global average",
+   "Embeddable badge",
+   "Sustainable Web Design Model v4"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "saas",
+  "notable_unique": "Carbon estimate per page view",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Lighthouse",
+  "url": "https://github.com/GoogleChrome/lighthouse",
+  "summary": "Google's open-source auditor for performance, accessibility, SEO and best practices.",
+  "features": [
+   "DevTools, extension, Node CLI",
+   "Node module with custom audits/plugins",
+   "HTML/JSON/CSV reports with viewer",
+   "Save traces for re-auditing",
+   "Throttling, device emulation, authenticated pages"
+  ],
+  "free_or_oss": "OSS (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Runs locally; results not sent to a remote server",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "webhint",
+  "url": "https://github.com/webhintio/hint",
+  "summary": "Open-source customizable linter for websites covering a11y, speed, compatibility and best practices.",
+  "features": [
+   "CLI (npx hint)",
+   "Browser extension",
+   "VS Code extension",
+   "Configurable hints",
+   "Separate npm packages"
+  ],
+  "free_or_oss": "OSS (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Same engine in CLI, browser and editor",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "SSLyze",
+  "url": "https://github.com/nabla-c0d3/sslyze",
+  "summary": "Fast SSL/TLS scanner and Python library.",
+  "features": [
+   "Cert, ciphers, key exchange analysis",
+   "CI check vs TLSRef intermediate/modern or custom config",
+   "Python API",
+   "Non-HTTP servers (SMTP, LDAP, IMAP...)",
+   "JSON output"
+  ],
+  "free_or_oss": "OSS (AGPL-3.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Checks post-quantum key exchange and Heartbleed/ROBOT",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "sqlmap",
+  "url": "https://github.com/sqlmapproject/sqlmap",
+  "summary": "Open-source tool automating SQL injection detection and exploitation.",
+  "features": [
+   "SQLi detection engine",
+   "DB fingerprinting",
+   "Data extraction",
+   "File system access",
+   "OS command execution"
+  ],
+  "free_or_oss": "OSS (GPLv2 per badge)",
+  "hosting": "self-hosted",
+  "notable_unique": "Exploitation, not just detection",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "Retire.js",
+  "url": "https://github.com/RetireJS/retire.js",
+  "summary": "Scanner that finds outdated JavaScript libraries with known vulnerabilities.",
+  "features": [
+   "CLI for web and Node apps",
+   "CycloneDX SBOM output",
+   "Chrome/Firefox extensions",
+   "Burp and ZAP plugins",
+   "Headless site scanner"
+  ],
+  "free_or_oss": "OSS (Apache-2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Finds vendored libs not in package manifests",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "httpx",
+  "url": "https://github.com/projectdiscovery/httpx",
+  "summary": "Go-based HTTP probing toolkit.",
+  "features": [
+   "Fast multi-threaded probing",
+   "Status, title, TLS, header, tech detection",
+   "Filtering by status/regex/DSL/page type",
+   "JSON/CSV output",
+   "Headless Chrome screenshots"
+  ],
+  "free_or_oss": "OSS (MIT)",
+  "hosting": "self-hosted",
+  "notable_unique": "Optional ML page-type classifier",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "ffuf",
+  "url": "https://github.com/ffuf/ffuf",
+  "summary": "Fast Go web fuzzer for hidden content, parameters and vhosts.",
+  "features": [
+   "Directory/file discovery",
+   "Virtual host discovery",
+   "GET/POST fuzzing",
+   "Matchers/filters with auto-calibration",
+   "Recursive scanning"
+  ],
+  "free_or_oss": "OSS (MIT)",
+  "hosting": "self-hosted",
+  "notable_unique": "Interactive mode to change filters mid-run",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "axe DevTools",
+  "url": "https://www.deque.com/axe/devtools/",
+  "summary": "Deque's automated and AI-assisted accessibility testing for web and mobile.",
+  "features": [
+   "Browser extension, IDE and CI/CD integrations",
+   "Intelligent Guided Tests",
+   "Deduplicated reports with progress tracking",
+   "Cypress/Selenium/Jest/Appium/XCUITest",
+   "MCP server and AI assistant"
+  ],
+  "free_or_oss": "Commercial with free extension and OSS axe-core",
+  "hosting": "both",
+  "notable_unique": "Mobile testing and guided manual tests",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "GreenFrame CLI",
+  "url": "https://github.com/marmelab/greenframe-cli",
+  "summary": "CLI estimating the carbon footprint of a web app user scenario.",
+  "features": [
+   "Default visit or custom Playwright scenario",
+   "Docker container monitoring incl. DB",
+   "Ad-blocker mode to measure third-party tags",
+   "CO2 threshold fails CI",
+   "Optional greenframe.io sync"
+  ],
+  "free_or_oss": "Free to use (Elastic License v2.0)",
+  "hosting": "self-hosted",
+  "notable_unique": "Full-stack carbon estimate (browser, screen, network, server)",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "a11y_perf_sec"
+ },
+ {
+  "name": "WebCEO",
+  "url": "https://www.webceo.com/",
+  "summary": "All-in-one SEO platform with 24 tools for SEO, PPC, social and competitor research.",
+  "features": [
+   "Rank tracking",
+   "Site audits",
+   "Backlink/toxic link checks",
+   "Task Manager turning issues into to-dos",
+   "AI search readiness check",
+   "White-label hosting on own domain with branded scheduled reports"
+  ],
+  "free_or_oss": "Paid from $99/mo; 14-day free trial",
+  "hosting": "saas",
+  "notable_unique": "Lead-gen widget lets site visitors request SEO reports",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "AgencyAnalytics",
+  "url": "https://agencyanalytics.com/",
+  "summary": "Client reporting and performance platform for marketing agencies.",
+  "features": [
+   "90+ integrations",
+   "Automated scheduled reports and live dashboards",
+   "White-label client portal",
+   "Metric-change flags",
+   "Ask AI / AgencyAI Insights",
+   "MCP access for ChatGPT/Claude"
+  ],
+  "free_or_oss": "14-day free trial; paid",
+  "hosting": "saas",
+  "notable_unique": "Branded 24/7 client portal with AI insights over multi-source data",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "WooRank",
+  "url": "https://www.woorank.com/",
+  "summary": "SEO and website-optimization platform for marketers, agencies and sales teams.",
+  "features": [
+   "Website Reviews",
+   "Keyword tracking",
+   "Competitor analysis",
+   "Site crawl",
+   "Bulk reporting and API",
+   "White-label branded PDF reports"
+  ],
+  "free_or_oss": "Free trial; no permanent free tier stated",
+  "hosting": "saas",
+  "notable_unique": "Lead-generation tool for sales; accessibility scan powered by accessiBe",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "HubSpot Website Grader",
+  "url": "https://website.grader.com/",
+  "summary": "Free HubSpot tool that grades a URL on performance, mobile readiness, SEO and security.",
+  "features": [
+   "Performance grade",
+   "Mobile readiness",
+   "SEO check",
+   "Security check"
+  ],
+  "free_or_oss": "Free",
+  "hosting": "saas",
+  "notable_unique": "Instant free URL grading with no signup shown on page (page is thin; details limited to metadata)",
+  "verification": "search snippet only",
+  "verified": false,
+  "category": "platforms"
+ },
+ {
+  "name": "Pingdom",
+  "url": "https://www.pingdom.com/",
+  "summary": "SolarWinds website monitoring combining synthetic monitoring and real user monitoring.",
+  "features": [
+   "Uptime checks from 100+ locations",
+   "Page speed analysis",
+   "Transaction monitoring (login/checkout)",
+   "Real user monitoring",
+   "Public status pages and SLA reporting",
+   "API and webhooks"
+  ],
+  "free_or_oss": "30-day free trial; no permanent free tier stated",
+  "hosting": "saas",
+  "notable_unique": "Synthetic and RUM data in one dashboard",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "UptimeRobot",
+  "url": "https://uptimerobot.com/",
+  "summary": "Uptime monitoring for sites, APIs, servers, ports, DNS, SSL and cron jobs.",
+  "features": [
+   "Keyword and response-time monitoring",
+   "Multi-location checks",
+   "Public status pages",
+   "Incident management and maintenance windows",
+   "20+ integrations, API, CLI, MCP",
+   "Alerts via email/SMS/Slack"
+  ],
+  "free_or_oss": "Free tier: 50 monitors at 5-minute checks",
+  "hosting": "saas",
+  "notable_unique": "Re-checks failures from a second provider before alerting",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Datadog Synthetic Monitoring",
+  "url": "https://www.datadoghq.com/product/synthetic-monitoring/",
+  "summary": "Automated testing of user workflows via browser, API, network and mobile tests.",
+  "features": [
+   "Browser, API, network and mobile tests",
+   "No-code recording",
+   "AI test generation (Bits Testing)",
+   "CI/CD integration that can block deployments",
+   "Private locations",
+   "Failure classification (regression/flaky/misconfig)"
+  ],
+  "free_or_oss": "Paid, usage-based per test run",
+  "hosting": "saas",
+  "notable_unique": "Automatic SLO per test suite and AI failure classification; mobile tests on real devices",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Sentry",
+  "url": "https://sentry.io/welcome/",
+  "summary": "Application monitoring platform for errors, traces, logs, replays and profiling.",
+  "features": [
+   "Error monitoring with suspect commits",
+   "Distributed tracing",
+   "Session Replay",
+   "Profiling, uptime and cron monitoring",
+   "Seer AI debugger proposing fix PRs",
+   "CLI and MCP server for agents"
+  ],
+  "free_or_oss": "Free Developer plan; paid from $29/mo; source on GitHub",
+  "hosting": "both",
+  "notable_unique": "Seer opens root-cause fix pull requests; OTLP ingest without a collector",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "OpenReplay",
+  "url": "https://github.com/openreplay/openreplay",
+  "summary": "Open-source session replay, cobrowsing and product analytics platform.",
+  "features": [
+   "Session replay with DevTools (network, console, errors)",
+   "Funnels, trends, journeys, heatmaps",
+   "Cobrowsing with WebRTC",
+   "Spot Chrome bug-capture extension",
+   "Mobile replay (iOS/Android/React Native)",
+   "Capture-time sanitization and private mode"
+  ],
+  "free_or_oss": "Self-host free (mostly AGPLv3; ee/ commercial)",
+  "hosting": "both",
+  "notable_unique": "Data masked in browser before leaving it",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "PostHog",
+  "url": "https://github.com/PostHog/posthog",
+  "summary": "Open-source product platform bundling analytics, replay, feature flags, experiments and error tracking.",
+  "features": [
+   "Product and web analytics",
+   "Session replay and heatmaps",
+   "Error tracking, logs, tracing",
+   "Feature flags and experiments",
+   "Surveys and data warehouse",
+   "Remote MCP server"
+  ],
+  "free_or_oss": "Free monthly allowances (1M events, 5k recordings); MIT except ee/",
+  "hosting": "both",
+  "notable_unique": "Self-driving feature turns product signals into reports and PRs",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "LogRocket",
+  "url": "https://logrocket.com/",
+  "summary": "Digital experience platform combining session replay, product analytics and error tracking.",
+  "features": [
+   "Session replay with console/network logs",
+   "Product and UX analytics",
+   "Error tracking",
+   "Performance monitoring",
+   "Galileo AI issue ranking with repro steps",
+   "Integrations with support/flag tools"
+  ],
+  "free_or_oss": "14-day free trial; prices not on page",
+  "hosting": "saas",
+  "notable_unique": "Galileo AI proactively finds and ranks issues",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Hotjar (Contentsquare)",
+  "url": "https://contentsquare.com/hotjar/",
+  "summary": "Experience analytics platform now part of Contentsquare.",
+  "features": [
+   "Heatmaps",
+   "Session replay",
+   "Surveys",
+   "Funnels",
+   "Error and performance monitoring",
+   "Sense AI and MCP connector"
+  ],
+  "free_or_oss": "Free tier: 200k sessions/mo with heatmaps and replay",
+  "hosting": "saas",
+  "notable_unique": "Attention Maps show engagement beyond clicks",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Microsoft Clarity",
+  "url": "https://clarity.microsoft.com/",
+  "summary": "Free user behavior analytics tool with session recordings and heatmaps.",
+  "features": [
+   "Session recordings",
+   "Click/scroll heatmaps",
+   "AI summaries and chat over data",
+   "AI visibility tracking",
+   "MCP server",
+   "Browser extension and mobile SDKs"
+  ],
+  "free_or_oss": "Free, no traffic limits",
+  "hosting": "saas",
+  "notable_unique": "Fully free with mobile SDKs (Android, iOS, Flutter, React Native) and MCP server",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Visualping",
+  "url": "https://visualping.io/",
+  "summary": "Website change-monitoring service that alerts when a page changes.",
+  "features": [
+   "Before/after screenshot comparison",
+   "Highlighted text changes",
+   "AI importance judgment",
+   "Alerts via email/SMS/Slack/Teams/webhook",
+   "Compiled change reports",
+   "Chrome extension"
+  ],
+  "free_or_oss": "Free personal plan; paid Teams/Enterprise",
+  "hosting": "saas",
+  "notable_unique": "AI decides whether a detected change is important; embeddable Visualping Button",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "changedetection.io",
+  "url": "https://github.com/dgtlmoon/changedetection.io",
+  "summary": "Open-source self-hosted website change monitoring tool.",
+  "features": [
+   "CSS/XPath/JSONPath/jq filters",
+   "Visual selector",
+   "Browser steps for logins",
+   "Per-watch proxies",
+   "Apprise notifications",
+   "REST API and MCP"
+  ],
+  "free_or_oss": "Apache-2.0 self-host; hosted SaaS $8.99/mo",
+  "hosting": "both",
+  "notable_unique": "Optional AI change summaries incl. local Ollama",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Allure Report",
+  "url": "https://github.com/allure-framework/allure2",
+  "summary": "Open-source multi-language test reporting tool producing graphical reports.",
+  "features": [
+   "Reports from many test tools",
+   "Eleven programming languages",
+   "Multiple CI/CD systems",
+   "Live demo/docs",
+   "Commercial Allure TestOps upsell"
+  ],
+  "free_or_oss": "Apache-2.0",
+  "hosting": "self-hosted",
+  "notable_unique": "Unified report format across dozens of test frameworks",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "ReportPortal",
+  "url": "https://github.com/reportportal/reportportal",
+  "summary": "Open-source reporting engine for automated tests.",
+  "features": [
+   "API, UI and auth services",
+   "Analyzer that finds likely failure cause",
+   "Client adapters for test frameworks",
+   "JIRA/Rally/Sauce Labs plugins",
+   "Docker Compose deploy",
+   "RabbitMQ and MinIO attachment storage"
+  ],
+  "free_or_oss": "Apache-2.0",
+  "hosting": "self-hosted",
+  "notable_unique": "Analyzer auto-classifies likely cause of test failures",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "TestRail",
+  "url": "https://www.testrail.com/",
+  "summary": "Test management software for planning, executing and reporting manual and automated testing.",
+  "features": [
+   "Test plans",
+   "Jira/Azure DevOps two-way integration",
+   "API and CLI",
+   "Dashboards",
+   "Requirement-to-test traceability",
+   "AI test-case generation with human approval"
+  ],
+  "free_or_oss": "Paid; prices not on page",
+  "hosting": "saas",
+  "notable_unique": "AI risk-ranking of tests with human approval; data residency options",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "SonarQube",
+  "url": "https://github.com/SonarSource/sonarqube",
+  "summary": "Code quality and security analysis platform with CI quality gates.",
+  "features": [
+   "Bug and vulnerability detection",
+   "Quality Gates on new code in PRs/CI",
+   "Security hotspots",
+   "Coverage on new code",
+   "40+ languages (full line)",
+   "Remediation Agent opens fix PRs"
+  ],
+  "free_or_oss": "Community Build free (LGPL-3.0); commercial editions",
+  "hosting": "both",
+  "notable_unique": "Pass/fail Quality Gates scoped to new code",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Codacy",
+  "url": "https://www.codacy.com/",
+  "summary": "Code quality and security platform for engineering teams.",
+  "features": [
+   "Secret scanning",
+   "SCA and SAST",
+   "IaC security",
+   "Coverage tracking",
+   "AI Guardrails for IDEs/agents",
+   "AI PR reviewer and SBOM reports"
+  ],
+  "free_or_oss": "14-day free trial; prices not on page",
+  "hosting": "saas",
+  "notable_unique": "Enforces policy on AI-generated code before it reaches Git",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Explorbot",
+  "url": "https://github.com/testomatio/explorbot",
+  "summary": "Open-source AI agent by Testomat.io that autonomously explores web apps and reports bugs.",
+  "features": [
+   "Autonomous page exploration and form filling",
+   "Bug reports with videos",
+   "Saves flows as Playwright/CodeceptJS tests",
+   "REST API testing",
+   "Any Vercel AI SDK provider",
+   "Runs locally via npx"
+  ],
+  "free_or_oss": "Free to self-host under Elastic License 2.0",
+  "hosting": "self-hosted",
+  "notable_unique": "Learns 'experience' per site; everything stays local; page doesn't mention local models",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "KaneAI",
+  "url": "https://www.testmuai.com/kane-ai/",
+  "summary": "TestMu AI (formerly LambdaTest) end-to-end testing agent driven by natural language.",
+  "features": [
+   "Natural-language test authoring",
+   "Test generation from tickets/PRDs",
+   "API, network, visual, DB and accessibility checks",
+   "Self-healing tests",
+   "Plain-language If/Else and While loops",
+   "Kane CLI"
+  ],
+  "free_or_oss": "Paid; separate free Embody plan with 500 credits",
+  "hosting": "saas",
+  "notable_unique": "Human-in-the-loop plan review and exports to Selenium/Playwright/Appium code; on-prem option referenced",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Arbigent",
+  "url": "https://github.com/takahirom/arbigent",
+  "summary": "Open-source AI agent testing framework for Android, iOS and Web apps.",
+  "features": [
+   "Natural-language goals on real/emulated devices",
+   "Scenario dependencies",
+   "UI plus YAML/CLI interface",
+   "Image-based assertions",
+   "Stuck-screen recovery",
+   "Sharded parallel runs and MCP tools"
+  ],
+  "free_or_oss": "Apache-2.0",
+  "hosting": "self-hosted",
+  "notable_unique": "Replay-with-fallback cuts AI cost; supports Ollama via OpenAI-compatible API",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Maestro",
+  "url": "https://github.com/mobile-dev-inc/Maestro",
+  "summary": "Open-source UI/E2E testing framework for Android, iOS and web using YAML flows.",
+  "features": [
+   "YAML flows (tapOn, assertVisible)",
+   "No drivers or SDK needed",
+   "Single binary install",
+   "MCP server for coding agents",
+   "Maestro Studio visual IDE (not open source)",
+   "Maestro Cloud parallel runs"
+  ],
+  "free_or_oss": "Apache-2.0; Cloud paid",
+  "hosting": "both",
+  "notable_unique": "Interpreted flows with no compile step",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "QA Wolf",
+  "url": "https://www.qawolf.com/",
+  "summary": "AI testing platform that maps, writes and runs E2E tests for web, mobile and desktop.",
+  "features": [
+   "AI agents create and maintain tests",
+   "Parallel execution",
+   "Real iPhone testing",
+   "WCAG accessibility scans",
+   "Visual regression checks",
+   "Failure investigator"
+  ],
+  "free_or_oss": "Paid; contact sales",
+  "hosting": "saas",
+  "notable_unique": "Built on open-source Playwright/Appium; fully managed Coverage-as-a-Service option",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Ahrefs Webmaster Tools (Ahrefs Free)",
+  "url": "https://ahrefs.com/webmaster-tools",
+  "summary": "Free suite for verified site owners covering analytics, site audit and backlinks.",
+  "features": [
+   "Site Audit (170+ issues)",
+   "Web Analytics (cookieless by default)",
+   "Site Explorer",
+   "Unlimited verified websites"
+  ],
+  "free_or_oss": "Free (5K crawl credits/mo, 1M analytics events)",
+  "hosting": "saas",
+  "notable_unique": "Free Site Audit plus cookieless analytics to fill Search Console gaps",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Pa11y Dashboard",
+  "url": "https://github.com/pa11y/pa11y-dashboard",
+  "summary": "Web interface for the Pa11y accessibility reporter to monitor site accessibility.",
+  "features": [
+   "Cron-scheduled accessibility tests",
+   "MongoDB result storage",
+   "Read-only mode",
+   "Puppeteer/Chromium",
+   "Docker and Kubernetes guidance"
+  ],
+  "free_or_oss": "GPL-3.0",
+  "hosting": "self-hosted",
+  "notable_unique": "Self-hosted scheduled accessibility monitoring dashboard",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ },
+ {
+  "name": "Testsigma",
+  "url": "https://testsigma.com/",
+  "summary": "Agentic test automation platform for web, mobile, API and Salesforce.",
+  "features": [
+   "AI agents generate/run/self-heal tests",
+   "Tests from Jira, Figma or prompts",
+   "Coverage gap detection",
+   "CI/CD triggers",
+   "2,000+ browser/OS combos and 800+ real devices",
+   "Release confidence scoring"
+  ],
+  "free_or_oss": "Free trial; paid; enterprise on-prem/hybrid",
+  "hosting": "both",
+  "notable_unique": "Release gate that says whether it is safe to ship, not just green",
+  "verification": "fetched official page",
+  "verified": true,
+  "category": "platforms"
+ }
+]

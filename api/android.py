@@ -66,7 +66,9 @@ def analyze(path: Path):
         except Exception as e: name = f"(unreadable: {e})"
         import apk_security
         src = next(f for f in files if f.name == Path(apk.filename).name)
-        return {"security": apk_security.scan(apk, src, files), "app_name": name, "package": apk.get_package(),
+        ex = apk_security.extras(apk, [str(f) for f in files])
+        return {"security": apk_security.scan(apk, src, files) + ex["findings"], "native_abis": ex["native_abis"],
+                "trackers": ex["trackers"], "deep_links": ex["deep_links"], "app_name": name, "package": apk.get_package(),
                 "version": apk.get_androidversion_name(), "version_code": apk.get_androidversion_code(),
                 "min_sdk": apk.get_min_sdk_version(), "target_sdk": apk.get_target_sdk_version(),
                 "main_activity": apk.get_main_activity(), "activities": apk.get_activities(),

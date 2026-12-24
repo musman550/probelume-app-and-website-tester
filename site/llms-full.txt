@@ -51,6 +51,29 @@ URL: https://musman550.github.io/probelume-app-and-website-tester/features.html
 ### CI build gate
  A dependency-free script that exits with an error below your score or on an HTTP error.
 
+## What is new in v3.2?
+
+### AI crawler view
+ Which AI bots robots.txt allows, bot by bot, and how much of your text is in the HTML before JavaScript runs.
+
+### Privacy before consent
+ Tracking cookies and analytics requests present on first load, listed by name.
+
+### Accessibility extras
+ Layout at 320 px, endless animations under reduced motion, and language or direction that does not match the script on the page.
+
+### Carbon estimate
+ Grams of CO2 per page view from the transferred size. It is an estimate, and the model is shown with it.
+
+### Audit comparison
+ See what is new, fixed or unchanged since the last run of the same page and device.
+
+### CI budgets
+ A JSON file sets minimum scores, limits and devices, and fails the build with the reasons.
+
+### APK extras
+ 64-bit libraries, 16 KB alignment, network security config, deep links and known ad or analytics SDKs.
+
 ## How do I share results?
  Every finished test has a JSON export and a printable client report with your own brand name. Reports escape page content, so a hostile page cannot inject script into them. An optional AI button explains the findings in Roman Urdu or English with the model you choose.
 
@@ -309,6 +332,26 @@ URL: https://musman550.github.io/probelume-app-and-website-tester/compare.html
 
  Summary as of December 2026, from public information. Plans change, so check each vendor before buying. Product names belong to their owners, and Probelume is not affiliated with any of them.
 
+## What did 185 more tools show?
+ In December 2026 the saved summaries of 185 tools were read, 149 of them from the vendor's own page. The other 36 (mostly Android security and crash tools) were only confirmed to exist, and they are not counted below. The table counts how many summaries mention each check. A zero does not prove nobody offers it, only that the page we read did not say so.
+ Check Summaries that mention it Probelume v3.2 
+ Reflow at 320 px (WCAG 1.4.10) or text zoom 0 of 149 Yes 
+ prefers-reduced-motion or forced-colors 0 of 149 Yes (reduced motion) 
+ Language and right-to-left checks (Urdu, Arabic, Hindi) 0 of 149 Yes 
+ Cookies or consent banners 6 of 149 Yes, tracking before consent 
+ Carbon estimate per page view 2 of 149 Yes 
+ Score tracking or comparing two versions 2 of 149 Yes, run against previous run 
+ Budgets, thresholds or quality gates 11 of 149 Yes, per device 
+ AI crawler or robots.txt checks 15 of 149 Yes, per bot 
+ JavaScript or rendered-page content 8 of 149 Yes, raw HTML vs rendered 
+ APK: 16 KB page-size alignment 1 of 149 Yes, in browser and server 
+ APK: network security config 0 of 149 Yes (server) 
+ APK: 64-bit libraries 0 of 149 Yes 
+ APK: tracker or SDK detection 2 of 149 Yes, short list 
+ APK: deep links and autoVerify 0 of 149 Yes 
+
+ Several of these exist elsewhere: AI crawler access checks and JavaScript-only content detection are in Ahrefs Site Audit, and score tracking, version comparison and budgets are in Lighthouse CI. What Probelume adds is putting them in one free tool that you run yourself, with the Android checks beside them. The full list is in COMPETITORS-v3.2.md .
+
 ## When should you pick another tool?
  You need real iPhones: use a device cloud.
  You need hundreds of parallel runs in CI: use a device cloud or your own grid.
@@ -504,6 +547,16 @@ URL: https://musman550.github.io/probelume-app-and-website-tester/security.html
 URL: https://musman550.github.io/probelume-app-and-website-tester/changelog.html
 
 ## What changed in each release?
+
+### v3.2, 23 December 2026
+ Research: 185 more tools were read and compared (149 from the vendor's own page). The gaps they left became this release
+ Audit: a table of what AI crawlers may fetch, bot by bot, plus a check for content that only appears after JavaScript runs
+ Audit: tracking cookies and tracker requests that load before any consent click
+ Audit: layout at 320 px wide, endless animations that ignore reduced-motion settings, and a carbon estimate per page view
+ Audit: page language against the script on the page (Urdu, Arabic, Hindi), and missing right-to-left direction
+ Compare any audit with the previous run of the same page: new, fixed and unchanged findings, and the score change
+ CI: a budget file with per-category scores, per-device runs, limits on critical and high findings, page weight and carbon, and a check for new serious findings
+ APK: 64-bit libraries, 16 KB page-size alignment, network security config, deep links and autoVerify, and a list of known ad and analytics SDKs. The browser analyzer and the server give the same findings
 
 ### v3.1, 18 December 2026
  New premium design for this website and for the app, with a light and a dark theme

@@ -71,5 +71,5 @@ export function V3Result({ j }) {
     {r.steps.map((s, n) => <details key={n} className={'finding ' + (s.ok ? '' : 'high')}><summary><span>{s.ok ? 'pass' : 'fail'}</span>{s.action} {s.target || s.value} · {s.ms} ms</summary>{s.error && <pre>{s.error}</pre>}</details>)}
     <p><a href={r.screenshot} target="_blank" rel="noreferrer">Screenshot dekho</a></p></div>;
   return <><p className={r.passed ? 'ok' : 'bad'}>{r.passed ? 'Passed' : 'Changed'}: {r.percent}% pixels different</p>
-    <div className="shots">{['before', 'after', 'diff'].map(k => <a className="shot" key={k} href={r.images[k]} target="_blank" rel="noreferrer"><img src={r.images[k]} alt={k} /><b>{k}</b></a>)}</div></>;
+    <div className="shots">{['before', 'after', 'diff'].map(k => <a className="shot" key={k} href={r.images[k]} target="_blank" rel="noreferrer"><img src={r.images[k]} alt="" /><b>{k}</b></a>)}</div></>;
 }
