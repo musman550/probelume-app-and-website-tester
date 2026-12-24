@@ -19,7 +19,7 @@ jobs:
           owner="${GITHUB_REPOSITORY_OWNER,,}"; repo="${GITHUB_REPOSITORY#*/}"
           python3 site/build.py "https://${owner}.github.io/${repo}"
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: site }
       - id: deployment
         uses: actions/deploy-pages@v4
